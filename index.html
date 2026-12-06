@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Kākāpō's Advanced Cybersecurity Journey (Core 50)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-Verified Typography: Lora (700 Serif Headings) + Inter (UI & Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================================
+           QA PHASE 6 MOBILE SCROLLING & POUNAMU FERN-MIST BASE
+           ========================================================================= */
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #ecf7f2; /* Soft Pounamu / Aotearoa fern-mist */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            color: #1e293b;
+        }
+
+        /* Macron-Safe Serif Headings: Strictly native Lora 700, zero faux-bold synthesis */
+        .font-serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+        }
+
+        /* Soft Pounamu Botanical & Cyber-Guardian Grid */
+        .pounamu-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(16, 138, 100, 0.09) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(16, 138, 100, 0.09) 1.5px, transparent 1.5px);
+            z-index: 0;
+        }
+
+        /* Gentle Motion & Tactile Feedback */
+        .animate-float {
+            animation: float 3.2s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-12px) scale(1.04); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        .animate-bounce-fast {
+            animation: bounce-fast 0.55s ease-in-out infinite;
+        }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+        .animate-celebrate {
+            animation: bounce-fast 0.55s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.25); }
+            100% { box-shadow: 0 0 26px rgba(16, 185, 129, 0.55); }
+        }
+
+        /* Tactile Buttons with QA Phase 6 Pan-Y Safety */
+        .game-btn {
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.16);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+            touch-action: pan-y;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16);
+        }
+        .level-locked {
+            filter: grayscale(90%) opacity(0.62);
+            pointer-events: none;
+        }
+
+        .error-shake {
+            animation: shake 0.42s cubic-bezier(.36, .07, .19, .97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+            40%, 60% { transform: translate3d(7px, 0, 0); }
+        }
+
+        /* Screen Slide Transitions */
+        .screen-container {
+            transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Eco-Cyber Confetti Particles */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 100;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Star Progress Indicators */
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 5px rgba(245, 158, 11, 0.65));
+            transform: scale(1.1);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-current {
+            filter: grayscale(0%) opacity(0.95);
+            transform: scale(1.05);
+            animation: star-pulse 1.6s ease-in-out infinite;
+        }
+        @keyframes star-pulse {
+            0%, 100% { transform: scale(1.0); opacity: 0.78; }
+            50% { transform: scale(1.18); opacity: 1; }
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.3);
+            transform: scale(0.9);
+            transition: all 0.3s;
+        }
+
+        /* Scrollable Play Areas — Guaranteed Vertical Pan on Mobile */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y;
+        }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 138, 100, 0.08); border-radius: 8px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(16, 138, 100, 0.45); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+
+        /* Speech Bubble & Active TTS Halo */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.45);
+            border-color: #f59e0b !important;
+            transform: scale(1.01);
+            transition: all 0.25s ease-in-out;
+        }
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -18px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 18px 18px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+            width: 0; z-index: 2;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -23px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 22px 22px 0;
+            border-style: solid;
+            border-color: #a7f3d0 transparent transparent transparent;
+            width: 0; z-index: 1;
+        }
+
+        /* Ambient Botanical & Cyber Sky Motifs */
+        .data-cloud {
+            position: absolute;
+            opacity: 0.38;
+            animation: drift linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            color: rgba(16, 138, 100, 0.22);
+            font-weight: 800;
+        }
+        @keyframes drift {
+            from { transform: translateX(-22vw); }
+            to { transform: translateX(120vw); }
+        }
+        .pounamu-sun {
+            position: absolute;
+            top: 8%; right: 12%;
+            width: 96px; height: 96px;
+            background: radial-gradient(circle, #6ee7b7 0%, #10b981 75%);
+            border-radius: 50%;
+            box-shadow: 0 0 55px rgba(16, 185, 129, 0.45);
+            animation: pulse-sun 4.5s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-sun {
+            0% { transform: scale(1); opacity: 0.72; }
+            100% { transform: scale(1.1); opacity: 0.92; }
+        }
+        .tree-sway {
+            display: inline-block;
+            animation: sway 4.5s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+        @keyframes sway {
+            0% { transform: rotate(-2.5deg); }
+            100% { transform: rotate(2.5deg); }
+        }
+
+        /* Visual Cue Badge Sizing */
+        #level-visual .visual-emoji {
+            font-size: 3.4rem;
+            line-height: 1;
+        }
+        @media (min-width: 640px) {
+            #level-visual .visual-emoji {
+                font-size: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         AMBIENT POUNAMU FERN-MIST & CYBER-GUARDIAN BACKGROUND
+         ===================================================================== -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden pounamu-grid" aria-hidden="true">
+        <div class="pounamu-sun"></div>
+        <div class="data-cloud text-5xl sm:text-6xl" style="top: 14%; animation-duration: 52s;">{🔒}</div>
+        <div class="data-cloud text-4xl sm:text-5xl" style="top: 34%; animation-duration: 66s; animation-delay: -24s;">[🛡️]</div>
+        <div class="data-cloud text-5xl sm:text-7xl" style="top: 6%; animation-duration: 44s; animation-delay: -11s;">🌿⚡</div>
+        <div class="absolute bottom-0 w-full h-1/3 bg-gradient-to-t from-emerald-200/60 to-transparent"></div>
+        <div class="absolute bottom-6 left-4 sm:left-10 text-7xl sm:text-8xl tree-sway opacity-65">🌿</div>
+        <div class="absolute bottom-4 right-6 sm:right-16 text-7xl sm:text-9xl tree-sway opacity-65" style="animation-delay: -2s;">🌲</div>
+    </div>
+
+    <!-- =====================================================================
+         AOTEAROA WILDLIFE SVG TEMPLATES (REFINED FLAGSHIP KĀKĀPŌ LEAD)
+         ===================================================================== -->
+    <!-- Flagship Kākāpō SVG: Moss-green mottled plumage, owl-like facial disc, gentle guardian stance -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Kākāpō guardian">
+            <!-- Ground shadow -->
+            <ellipse cx="60" cy="108" rx="34" ry="7" fill="rgba(15, 118, 110, 0.18)"/>
+            <!-- Sturdy feet -->
+            <path d="M46,96 L43,106 M46,104 L39,107 M46,104 L51,107" stroke="#7c6348" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M74,96 L77,106 M74,104 L69,107 M74,104 L81,107" stroke="#7c6348" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Rounded moss-green body -->
+            <ellipse cx="60" cy="68" rx="35" ry="34" fill="#4f7939"/>
+            <!-- Soft chartreuse chest highlight -->
+            <ellipse cx="60" cy="74" rx="24" ry="23" fill="#77a352"/>
+            <!-- Mottled forest-bar feather markings -->
+            <path d="M44,64 Q49,61 54,64 M64,64 Q69,61 74,64 M48,74 Q54,71 60,74 M62,76 Q68,73 73,76 M50,84 Q56,81 62,84" fill="none" stroke="#3c5e2b" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Folded wings -->
+            <path d="M26,58 C18,74 24,90 36,92 C32,80 32,68 35,58 Z" fill="#3f642c"/>
+            <path d="M94,58 C102,74 96,90 84,92 C88,80 88,68 85,58 Z" fill="#3f642c"/>
+            <!-- Head -->
+            <circle cx="60" cy="40" r="24" fill="#5e8c42"/>
+            <!-- Owl-like facial disc -->
+            <ellipse cx="50" cy="41" rx="11" ry="12" fill="#b7d387"/>
+            <ellipse cx="70" cy="41" rx="11" ry="12" fill="#b7d387"/>
+            <!-- Delicate whisker bristles -->
+            <path d="M46,49 L38,52 M47,52 L40,56 M74,49 L82,52 M73,52 L80,56" stroke="#3c5e2b" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Expressive dark eyes with warm glint -->
+            <circle cx="49" cy="39" r="4.2" fill="#1b1b1b"/>
+            <circle cx="71" cy="39" r="4.2" fill="#1b1b1b"/>
+            <circle cx="47.8" cy="37.6" r="1.5" fill="#ffffff"/>
+            <circle cx="69.8" cy="37.6" r="1.5" fill="#ffffff"/>
+            <!-- Curved pale Kākāpō beak -->
+            <path d="M54,44 Q60,40 66,44 Q63,56 60,58 Q57,56 54,44 Z" fill="#d9cbb1" stroke="#8c7b60" stroke-width="1.2"/>
+            <!-- Subtle guardian leaf crest -->
+            <path d="M57,17 Q60,9 65,15 Q61,19 57,17 Z" fill="#84cc16"/>
+        </svg>
+    </template>
+
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Pīwakawaka">
+            <path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/>
+            <path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/>
+            <ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/>
+            <path d="M75,45 L85,42 L78,50 Z" fill="#333"/>
+            <circle cx="65" cy="40" r="3" fill="#000"/>
+            <circle cx="66" cy="39" r="1" fill="#fff"/>
+            <path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/>
+            <path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/>
+            <path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/>
+        </svg>
+    </template>
+
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kekeno fur seal">
+            <path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/>
+            <path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/>
+            <circle cx="65" cy="35" r="3" fill="#000"/>
+            <circle cx="66" cy="34" r="1" fill="#fff"/>
+            <circle cx="80" cy="32" r="4" fill="#1a1a1a"/>
+            <path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kiwi">
+            <path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/>
+            <circle cx="25" cy="45" r="15" fill="#5c4033"/>
+            <path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="42" r="2.5" fill="#000"/>
+            <circle cx="21" cy="41" r="0.9" fill="#fff"/>
+        </svg>
+    </template>
+
+    <template id="svg-huntaway">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Huntaway">
+            <path d="M30,90 L30,50 C30,30 50,30 60,35 C75,40 85,50 85,70 L85,90 Z" fill="#1e293b"/>
+            <path d="M60,65 C75,65 85,75 85,90 L60,90 Z" fill="#c47029"/>
+            <circle cx="55" cy="40" r="4" fill="#c47029"/>
+            <path d="M75,55 C85,55 85,65 85,70 C75,70 70,65 75,55 Z" fill="#c47029"/>
+            <path d="M35,35 C25,45 25,60 35,55 Z" fill="#0f172a"/>
+            <circle cx="85" cy="55" r="3" fill="#000"/>
+            <circle cx="65" cy="45" r="2.5" fill="#fff"/>
+            <circle cx="66" cy="45" r="1.5" fill="#000"/>
+        </svg>
+    </template>
+
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Kea">
+            <path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/>
+            <ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/>
+            <path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/>
+            <circle cx="60" cy="35" r="18" fill="#5e6b45"/>
+            <path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/>
+            <circle cx="65" cy="32" r="2.5" fill="#000"/>
+            <circle cx="66" cy="31" r="0.9" fill="#fff"/>
+            <circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/>
+        </svg>
+    </template>
+
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Whio blue duck">
+            <ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/>
+            <circle cx="75" cy="40" r="15" fill="#5A6B7C"/>
+            <path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/>
+            <path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/>
+            <circle cx="78" cy="35" r="2.5" fill="#000"/>
+            <circle cx="79" cy="34" r="0.9" fill="#fff"/>
+        </svg>
+    </template>
+
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Tūī">
+            <path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/>
+            <circle cx="55" cy="60" r="6" fill="#FFF"/>
+            <circle cx="65" cy="35" r="2.5" fill="#000"/>
+            <circle cx="66" cy="34" r="0.9" fill="#fff"/>
+            <path d="M68,32 Q85,35 68,40 Z" fill="#111"/>
+        </svg>
+    </template>
+
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Ruru owl">
+            <ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/>
+            <circle cx="50" cy="35" r="22" fill="#4A3020"/>
+            <circle cx="40" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="60" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="40" cy="35" r="3" fill="#000"/>
+            <circle cx="60" cy="35" r="3" fill="#000"/>
+            <path d="M45,45 L55,45 L50,55 Z" fill="#111"/>
+        </svg>
+    </template>
+
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl" role="img" aria-label="Takahē">
+            <ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/>
+            <path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/>
+            <circle cx="75" cy="35" r="2.5" fill="#000"/>
+            <circle cx="76" cy="34" r="0.9" fill="#fff"/>
+            <path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- =====================================================================
+         TOP-RIGHT GLOBAL UTILITY BAR (4 CONTROLS — 320px COLLISION-SAFE)
+         ===================================================================== -->
+    <div class="absolute top-2.5 sm:top-4 right-2 sm:right-4 z-[60] flex items-center gap-1.5 sm:gap-2.5 pointer-events-auto">
+        <button id="btn-speed" type="button" class="game-btn bg-white hover:bg-amber-50 text-amber-900 rounded-full h-9 sm:h-11 px-2.5 sm:px-3.5 flex items-center justify-center text-xs sm:text-sm font-extrabold border-2 sm:border-[3px] border-amber-300 shadow-md whitespace-nowrap" title="Cycle Read-Aloud Speed" aria-label="Cycle Read-Aloud Speed">0.96×</button>
+        <button id="btn-educator" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-base sm:text-xl border-2 sm:border-[3px] border-emerald-200 shadow-md" title="Educator Notes & Voice Settings" aria-label="Educator Notes">💡</button>
+        <button id="btn-music" type="button" class="game-btn bg-teal-600 hover:bg-teal-500 text-white rounded-full w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-base sm:text-xl border-2 sm:border-[3px] border-white shadow-md" title="Toggle Ambient Music" aria-label="Toggle Ambient Music">🎵</button>
+        <button id="btn-speech" type="button" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-base sm:text-xl border-2 sm:border-[3px] border-white shadow-md" title="Read Prompt Aloud" aria-label="Read Prompt Aloud">🔊</button>
+    </div>
+
+    <!-- =====================================================================
+         MAIN HUB SCREEN
+         ===================================================================== -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-16 sm:pt-20 pb-2 z-20 pointer-events-none">
+        <!-- Hub Header Card -->
+        <div class="bg-white/95 px-5 py-4 sm:px-7 sm:py-5 rounded-3xl shadow-xl border-4 border-emerald-200 mb-4 text-center max-w-2xl w-[92%] z-10 shrink-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400"></div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+                <div id="hub-mascot" class="shrink-0 animate-float transform scale-75 sm:scale-90 -my-3 sm:-my-2"></div>
+                <div class="text-center sm:text-left">
+                    <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
+                        <span>🛡️ Ages 10–12</span>
+                        <span>•</span>
+                        <span>NZC Levels 3–4</span>
+                    </div>
+                    <h1 class="font-serif-heading text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-700 pt-1.5 pb-0.5 tracking-tight">
+                        Kākāpō's Advanced Cybersecurity Journey
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base font-semibold mt-0.5" id="hub-instruction">
+                        Kia ora, Junior Kaitiaki! Test your instincts across 50 real-world Aotearoa cybersecurity inquiries.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Hub Classroom Controls Row: Core 50 Progress + QA Unlock All -->
+            <div class="mt-3 pt-3 border-t border-emerald-100 flex flex-wrap items-center justify-center gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-600 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+                    ⭐ Core 50 (10 Levels)
+                </span>
+                <span id="hub-progress-badge" class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border-2 border-emerald-300 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full">
+                    0 / 50 Inquiries
+                </span>
+                <button id="btn-qa-unlock" type="button" class="game-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full" title="Unlock all 10 levels for classroom or QA preview">
+                    🔓 QA Unlock All
+                </button>
+            </div>
+        </div>
+
+        <!-- Scrollable Level Map Grid -->
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-4xl px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-28 sm:pb-12 pointer-events-auto"></div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL PLAY SCREEN
+         ===================================================================== -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-20 sm:pt-24 pointer-events-none">
+
+        <!-- QA Phase 6 Top-Left HUD: Capped at max-w-[46%] sm:max-w-[50%] for 320px Collision Safety -->
+        <div class="absolute top-2.5 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-2.5 pointer-events-auto max-w-[46%] sm:max-w-[50%]">
+            <button id="btn-back" type="button" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-3 py-1.5 sm:px-4 sm:py-2 font-extrabold text-xs sm:text-sm border-2 sm:border-[3px] border-white whitespace-nowrap shadow-md">
+                ⬅️ Hub
+            </button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3 py-1 flex items-center gap-0.5 sm:gap-1 shadow-md border-2 border-emerald-200 min-h-[28px] sm:min-h-[36px]" aria-label="Question progress"></div>
+        </div>
+
+        <!-- Scrollable Gameplay Stage -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3.5 sm:px-8 pt-2 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-3xl mx-auto">
+
+                <!-- Level Tier & Concept Metadata Pills -->
+                <div class="mb-2.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                    <span id="level-tier-badge" class="inline-flex items-center gap-1.5 bg-white/95 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow-sm"></span>
+                    <span id="level-concept-badge" class="inline-flex items-center gap-1.5 bg-teal-50/95 border border-teal-200 text-teal-900 text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow-sm"></span>
+                </div>
+
+                <!-- Speech Bubble Prompt (Keyboard & Touch Accessible Read-Aloud) -->
+                <div id="instruction-box" tabindex="0" role="button" aria-label="Read scenario prompt aloud" class="speech-bubble bg-white px-5 py-4 sm:px-7 sm:py-6 rounded-3xl shadow-lg border-4 border-emerald-200 text-center w-full mb-7 sm:mb-8 transition-all duration-300 z-20 cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300">
+                    <p id="level-instruction" class="text-base sm:text-xl md:text-2xl font-bold text-slate-800 leading-relaxed"></p>
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-400 mt-2">Tap prompt or press Enter to listen 🔊</p>
+                </div>
+
+                <!-- Character Companion & Visual Cue Row -->
+                <div class="flex items-center justify-center gap-4 sm:gap-8 mb-4 sm:mb-5 z-10">
+                    <div id="level-character" class="transform origin-bottom filter drop-shadow-lg"></div>
+                    <div id="level-visual" class="bg-white/95 px-5 py-4 sm:px-7 sm:py-5 rounded-3xl shadow-md border-4 border-emerald-100 flex flex-col items-center justify-center min-w-[96px] min-h-[96px] sm:min-w-[120px] sm:min-h-[120px] animate-pulse-glow"></div>
+                </div>
+
+                <!-- Germane Load Feedback Banner (Field Clue on Wrong / Schema Takeaway + Continue on Right) -->
+                <div id="feedback-banner" class="hidden w-full max-w-2xl mb-4 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl border-2 text-left text-sm sm:text-base font-semibold shadow-sm transition-all duration-300"></div>
+            </div>
+
+            <!-- Tactile Option Cards with Individual Listen Buttons -->
+            <div id="level-options" class="flex flex-col w-full max-w-2xl gap-3.5 sm:gap-4 shrink-0 px-1"></div>
+
+            <!-- QA Phase 6 Explicit 45svh Bottom Scroll Cushion -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL COMPLETE MODAL (DUAL ACTION: LAUNCH NEXT / RETURN TO HUB)
+         ===================================================================== -->
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-7 sm:p-9 rounded-3xl shadow-2xl border-8 border-emerald-400 text-center max-w-md w-full transform transition-transform scale-90" id="success-box">
+            <div class="text-6xl mb-3 animate-bounce">🌟🛡️🌟</div>
+            <h2 class="font-serif-heading text-2xl sm:text-3xl text-emerald-700 pt-1.5 pb-0.5 mb-2" id="success-title">Ka pai! Level Complete</h2>
+            <p class="text-base sm:text-lg font-semibold text-slate-700 mb-6" id="success-msg">You mastered all 5 cybersecurity inquiries in this stage.</p>
+            <div class="flex flex-col gap-3">
+                <button id="btn-next-level" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base sm:text-lg py-3.5 px-6 rounded-full border-4 border-white w-full shadow-lg">Launch Next Mission ➡️</button>
+                <button id="btn-back-hub" type="button" class="game-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base py-3 px-6 rounded-full border-2 border-slate-300 w-full">Return to Mission Hub</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FINALE MODAL (FLAGSHIP KĀKĀPŌ CELEBRATION + CLASSROOM RESET)
+         ===================================================================== -->
+    <div id="modal-finale" class="absolute inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-7 sm:p-9 rounded-3xl shadow-2xl border-8 border-amber-400 text-center max-w-md w-full transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 pounamu-grid opacity-30 pointer-events-none"></div>
+            <div id="finale-mascot" class="flex justify-center mb-2 relative z-10 animate-float"></div>
+            <h2 class="font-serif-heading text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-amber-600 pt-1.5 pb-0.5 mb-3 relative z-10">Tino pai rawa atu!</h2>
+            <p class="text-base sm:text-lg font-semibold text-slate-700 mb-6 relative z-10">
+                You mastered all 50 cybersecurity concepts across Aotearoa! As a Digital Kaitiaki, you are ready to protect your whānau, kura, and digital taonga with skill and Manaakitanga.
+            </p>
+            <div class="flex flex-col gap-3 relative z-10">
+                <button id="btn-restart" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base sm:text-lg py-3.5 px-6 rounded-full border-4 border-white w-full shadow-lg">Return to Mission Hub</button>
+                <button id="btn-reset-progress" type="button" class="game-btn bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm sm:text-base py-3 px-6 rounded-full border-2 border-amber-400 w-full">🔄 Reset Progress for New Learner</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         EDUCATOR NOTES MODAL (SWELLER CLT CITATIONS + SINGLE-VOICE CONTROLS)
+         ===================================================================== -->
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/70 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3 sm:p-4">
+        <div class="bg-white p-5 sm:p-7 rounded-3xl shadow-2xl border-4 sm:border-8 border-slate-800 max-w-2xl w-full transform transition-transform scale-90 max-h-[88vh] overflow-y-auto scroll-area" id="educator-box">
+            <div class="flex items-start justify-between gap-3 mb-3">
+                <h2 class="font-serif-heading text-2xl sm:text-3xl text-slate-800 pt-1.5 pb-0.5">Educator Notes &amp; Audio Controls</h2>
+                <button id="btn-close-educator-x" type="button" class="text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-full w-9 h-9 flex items-center justify-center text-lg font-bold shrink-0" aria-label="Close Educator Notes">✕</button>
+            </div>
+
+            <!-- Single-Voice Audio Controls -->
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-5">
+                <h3 class="font-bold text-emerald-900 text-sm sm:text-base mb-2.5 flex items-center gap-2">
+                    <span>🎙️ Respectful Single-Voice Read-Aloud</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label for="voice-select" class="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-1">Read-Aloud Voice</label>
+                        <select id="voice-select" class="w-full rounded-xl border-2 border-emerald-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500"></select>
+                    </div>
+                    <div>
+                        <label for="speed-select" class="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-1">Reading Pacing (Ages 10–12)</label>
+                        <select id="speed-select" class="w-full rounded-xl border-2 border-emerald-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
+                            <option value="0.84">Steady (0.84×)</option>
+                            <option value="0.96" selected>Normal Fluent (0.96×)</option>
+                            <option value="1.08">Brisk (1.08×)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-xs text-slate-600 flex-1 min-w-[200px]">
+                        Authentic Te Reo Māori appears visually on screen, while speech uses one continuous English voice (keeping <strong>Kākāpō</strong> accent-tuned) with zero mid-sentence voice switching.
+                    </p>
+                    <button id="btn-test-voice" type="button" class="game-btn bg-amber-500 hover:bg-amber-400 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full border-2 border-white shrink-0">
+                        ▶ Test Read-Aloud Sample
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cognitive Load Theory & Pedagogy -->
+            <div class="text-slate-700 space-y-3 mb-5 text-sm leading-relaxed">
+                <p>
+                    <strong>Kākāpō's Advanced Cybersecurity Journey (Core 50)</strong> targets <strong>ages 10–12 (NZ Curriculum Levels 3–4 / Years 6–8)</strong>. It blends experiential Aotearoa field scenarios with <strong>Cognitive Load Theory (CLT)</strong>:
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Managing Intrinsic Load:</strong> Element interactivity scales systematically from <em>Seed</em> (foundational systems, Levels 1–2) → <em>Sprout</em> (paired cause-and-effect, Levels 3–6) → <em>Stem</em> (multi-variable systems &amp; trade-offs, Levels 7–9) → <em>Bloom</em> (applied leadership, Level 10).</li>
+                    <li><strong>Minimising Extraneous Load:</strong> Clean single-column tactile cards, high-contrast macron-safe typography (<code>Lora</code> + <code>Inter</code>), pinch-to-zoom support, and per-option audio reduce working-memory friction.</li>
+                    <li><strong>Optimising Germane Load:</strong> Plausible real-world misconceptions replace silly distractors. Wrong choices deliver a diagnostic <em>Field Clue</em>, while correct answers provide a self-paced <em>Schema Takeaway</em> before advancing.</li>
+                </ul>
+            </div>
+
+            <!-- Peer-Reviewed Sweller CLT References (Clickable DOI Links) -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 text-xs text-slate-600 space-y-2">
+                <h3 class="font-bold text-slate-800 text-sm">Academic References (Cognitive Load Theory)</h3>
+                <p>
+                    1. Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292.
+                    <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline hover:text-emerald-900 break-all">https://doi.org/10.1007/s10648-019-09465-5</a>
+                </p>
+                <p>
+                    2. Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296.
+                    <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline hover:text-emerald-900 break-all">https://doi.org/10.1023/A:1022193728205</a>
+                </p>
+                <p>
+                    3. Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.
+                    <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline hover:text-emerald-900 break-all">https://doi.org/10.1207/s15516709cog1202_4</a>
+                </p>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-base sm:text-lg py-3 px-6 rounded-full border-4 border-emerald-400 w-full text-center shadow-lg">
+                Close Educator Notes
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. APPLICATION STATE (BUILD 1.1 — PER-INQUIRY TRACKING & CLASSROOM RESET)
+           ========================================================================= */
+        const GameState = {
+            unlockedLevel: 1,
+            qaUnlockedAll: false,
+            completedLevels: new Set(),
+            completedQuestions: new Set(), // Keys formatted as `${levelId}-${questionIndex}`
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            questionSolved: false,
+            speechRateIndex: 0, // Cycles: 0.96 -> 1.08 -> 0.84 -> 0.96
+            speechRates: [
+                { label: 'Normal Fluent', rate: 0.96 },
+                { label: 'Brisk', rate: 1.08 },
+                { label: 'Steady', rate: 0.84 }
+            ]
+        };
+
+        /* =========================================================================
+           2. PROTECTED TONE.JS AUDIO MANAGER (96 BPM LOOP + INDEPENDENT SFX)
+           ========================================================================= */
+        const SoundManager = {
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureAudioContext() {
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) {
+                        this.init();
+                    }
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            },
+
+            init() {
+                if (this.initialized) return;
+                try {
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.005, decay: 0.08, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -16;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.25, sustain: 0.15, release: 0.8 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -12;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 2,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.002, decay: 0.18, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -12;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.06, decay: 0.22, sustain: 0.18, release: 0.5 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -24;
+
+                    const melodies = [
+                        [
+                            { time: '0:0:0', note: 'C4', dur: '8n' }, { time: '0:0:2', note: 'G4', dur: '8n' },
+                            { time: '0:1:0', note: 'E4', dur: '4n' }, { time: '0:2:0', note: 'C5', dur: '8n' },
+                            { time: '0:2:2', note: 'G4', dur: '8n' }, { time: '0:3:0', note: 'E4', dur: '4n' }
+                        ],
+                        [
+                            { time: '0:0:0', note: 'D4', dur: '8n' }, { time: '0:0:2', note: 'A4', dur: '8n' },
+                            { time: '0:1:0', note: 'F4', dur: '4n' }, { time: '0:2:0', note: 'D5', dur: '8n' },
+                            { time: '0:2:2', note: 'A4', dur: '8n' }, { time: '0:3:0', note: 'F4', dur: '4n' }
+                        ]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                            } catch (e) {}
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '16m';
+                    this.bgParts[0].start('0m').stop('8m');
+                    this.bgParts[1].start('8m').stop('16m');
+                    Tone.Transport.bpm.value = 96;
+
+                    this.initialized = true;
+                } catch (err) {
+                    this.initialized = false;
+                }
+            },
+
+            async playClick() {
+                try {
+                    const ready = await this.ensureAudioContext();
+                    if (ready && this.uiSynth) {
+                        this.uiSynth.triggerAttackRelease('C6', '32n');
+                    }
+                } catch (e) {}
+            },
+
+            async playSuccess() {
+                try {
+                    const ready = await this.ensureAudioContext();
+                    if (ready && this.fxSynth) {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4'], '8n', now);
+                        this.fxSynth.triggerAttackRelease(['G4', 'C5', 'E5'], '8n', now + 0.14);
+                    }
+                } catch (e) {}
+            },
+
+            async playError() {
+                try {
+                    const ready = await this.ensureAudioContext();
+                    if (ready && this.errorSynth) {
+                        this.errorSynth.triggerAttackRelease('C2', '8n');
+                    }
+                } catch (e) {}
+            },
+
+            async toggleMusic() {
+                try {
+                    const ready = await this.ensureAudioContext();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400');
+                        btn.classList.add('bg-teal-600', 'hover:bg-teal-500');
+                        btn.innerText = '🎵';
+                        this.isMusicPlaying = false;
+                    } else {
+                        Tone.Transport.start();
+                        btn.classList.remove('bg-teal-600', 'hover:bg-teal-500');
+                        btn.classList.add('bg-emerald-500', 'hover:bg-emerald-400');
+                        btn.innerText = '🎶';
+                        this.isMusicPlaying = true;
+                    }
+                } catch (e) {}
+            }
+        };
+
+        /* =========================================================================
+           3. RESPECTFUL SINGLE-VOICE ENGLISH AUDIO ENGINE (BUILD 1.1 HALO SYNC)
+           ========================================================================= */
+        const SpeechEngine = {
+            selectedVoice: null,
+            availableVoices: [],
+
+            // Longest-key-first map for every Te Reo Māori phrase/word in Build 1.1
+            englishSpokenMap: [
+                ['Junior Digital Kaitiaki', 'Junior Digital Guardian'],
+                ['so whānau and learners', 'so families and learners'],
+                ['Cybersecurity Kaitiaki', 'Cybersecurity Guardian'],
+                ['Tino pai rawa atu', 'Outstanding work'],
+                ['Digital Kaitiaki', 'Digital Guardian'],
+                ['everyday whānau', 'everyday families'],
+                ['younger whānau', 'younger family members'],
+                ['Helping whānau', 'Helping family members'],
+                ['Junior Kaitiaki', 'Junior Guardian'],
+                ['Cyber Kaitiaki', 'Cyber Guardians'],
+                ['native ngahere', 'native forests'],
+                ['Te Reo Māori', 'the Maori language'],
+                ['Kaitiakitanga', 'active guardianship'],
+                ['Manaakitanga', 'respectful care and hospitality'],
+                ['Pīwakawaka', 'Fantail'],
+                ['Aotearoa', 'New Zealand'],
+                ['Kaitiaki', 'Guardian'],
+                ['Tino pai', 'Well done'],
+                ['Kia ora', 'Hello'],
+                ['Ka pai', 'Well done'],
+                ['Ngahere', 'native forest'],
+                ['Pounamu', 'greenstone'],
+                ['Whānau', 'family'],
+                ['Taonga', 'treasures'],
+                ['Takahē', 'Takahe bird'],
+                ['Kekeno', 'fur seal'],
+                ['Kōrero', 'conversation'],
+                ['Māori', 'Maori'],
+                ['Kura', 'school'],
+                ['Ruru', 'morepork owl'],
+                ['Whio', 'blue duck'],
+                ['Mana', 'reputation and dignity'],
+                ['Tūī', 'Tui bird'],
+                ['Kea', 'mountain parrot']
+            ],
+
+            isNonRhoticVoice(voice) {
+                if (!voice || !voice.lang) return true;
+                const lang = voice.lang.toLowerCase();
+                return lang.startsWith('en-nz') || lang.startsWith('en-au') || lang.startsWith('en-gb');
+            },
+
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').toLowerCase();
+                const name = (voice.name || '').toLowerCase();
+                if (!lang.startsWith('en')) return -1;
+
+                let score = 0;
+                if (lang.startsWith('en-nz')) score += 400;
+                else if (lang.startsWith('en-au')) score += 320;
+                else if (lang.startsWith('en-gb')) score += 260;
+                else if (lang.startsWith('en-us')) score += 180;
+                else score += 100;
+
+                const preferredFemale = [
+                    'molly', 'aria', 'natasha', 'sonia', 'libby',
+                    'karen', 'catherine', 'hazel', 'samantha', 'victoria',
+                    'female', 'serena', 'martha', 'tessa', 'fiona'
+                ];
+                if (preferredFemale.some(n => name.includes(n))) score += 120;
+                if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 35;
+
+                const maleHints = ['male', 'david', 'george', 'daniel', 'mitchell', 'william', 'james', 'ryan', 'guy', 'mark'];
+                if (maleHints.some(m => name.includes(m)) && !name.includes('female')) score -= 60;
+
+                return score;
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                const all = window.speechSynthesis.getVoices() || [];
+                const english = all
+                    .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                    .sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+
+                this.availableVoices = english;
+                if (!this.selectedVoice || !english.some(v => v.voiceURI === this.selectedVoice.voiceURI)) {
+                    this.selectedVoice = english[0] || null;
+                }
+                this.populateVoiceDropdown();
+            },
+
+            populateVoiceDropdown() {
+                const select = document.getElementById('voice-select');
+                if (!select) return;
+                select.innerHTML = '';
+                if (!this.availableVoices.length) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'System Default English Voice';
+                    select.appendChild(opt);
+                    return;
+                }
+                this.availableVoices.forEach((voice, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = String(idx);
+                    opt.textContent = `${voice.name} (${voice.lang})`;
+                    if (this.selectedVoice && voice.voiceURI === this.selectedVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+            },
+
+            escapeRegex(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            },
+
+            clearAllTtsHalos() {
+                document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+            },
+
+            stopSpeech() {
+                try {
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                } catch (e) {}
+                this.clearAllTtsHalos();
+            },
+
+            sanitizeForSpeech(rawText) {
+                let text = String(rawText || '');
+
+                // Strip Unicode emojis and variation selectors cleanly
+                text = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ');
+
+                // Expand literal phishing examples & code tokens BEFORE Te Reo substitution
+                text = text
+                    .replace(/support@kura-acc0unt-alert\.net/gi, 'support at kura dash account with a zero dash alert dot net')
+                    .replace(/https:\/\/nz-bank-prize-login\.biz/gi, 'H T T P S colon slash slash N Z dash bank dash prize dash login dot biz')
+                    .replace(/g00gle-help\.co/gi, 'g, zero, zero, gle dash help dot co')
+                    .replace(/Fern!Dives84Pebble#/g, 'Fern, exclamation mark, Dives, 84, Pebble, hash')
+                    .replace(/MegaBoost\.exe/gi, 'MegaBoost dot E X E')
+                    .replace(/'acc0unt'/gi, 'account with a zero')
+                    .replace(/'123456'/g, '1, 2, 3, 4, 5, 6')
+                    .replace(/'0000'/g, 'zero, zero, zero, zero')
+                    .replace(/'123'/g, '1, 2, 3');
+
+                // Flagship exception: keep Kākāpō spoken cleanly with accent-aware vowel tuning
+                const kakapoSpoken = this.isNonRhoticVoice(this.selectedVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                text = text.replace(/(^|[^A-Za-z\u00C0-\u024F])Kākāpō(?=$|[^A-Za-z\u00C0-\u024F])/gi, `$1${kakapoSpoken}`);
+
+                // Translate all other Te Reo Māori terms longest-key-first using Unicode-safe boundaries
+                const sortedMap = [...this.englishSpokenMap].sort((a, b) => b[0].length - a[0].length);
+                for (const [kupu, english] of sortedMap) {
+                    const pattern = new RegExp(`(^|[^A-Za-z\\u00C0-\\u024F])${this.escapeRegex(kupu)}(?=$|[^A-Za-z\\u00C0-\\u024F])`, 'gi');
+                    text = text.replace(pattern, `$1${english}`);
+                }
+
+                // Cybersecurity & NZ Curriculum shorthand spoken expansions
+                text = text
+                    .replace(/https:\/\//gi, 'H T T P S colon slash slash ')
+                    .replace(/\bHTTPS\b/g, 'H T T P S')
+                    .replace(/\b2FA\b/g, 'two-factor authentication')
+                    .replace(/\bPII\b/g, 'P I I')
+                    .replace(/\bVPN\b/g, 'V P N')
+                    .replace(/\bGPS\b/g, 'G P S')
+                    .replace(/\bIT\b/g, 'I T')
+                    .replace(/\b3D\b/g, '3 D')
+                    .replace(/\bNZC\b/g, 'New Zealand Curriculum')
+                    .replace(/\bWi-Fi\b/gi, 'Why Fye')
+                    .replace(/\.exe\b/gi, ' dot E X E ')
+                    .replace(/\.org\b/gi, ' dot org ')
+                    .replace(/\.biz\b/gi, ' dot biz ')
+                    .replace(/\.net\b/gi, ' dot net ')
+                    .replace(/\.co\b/gi, ' dot co ');
+
+                // Duplicate-word cleanup + acronym-safe English article cleanup
+                text = text
+                    .replace(/\b([A-Za-z]{2,})\s+\1\b/gi, '$1')
+                    .replace(/\ba\s+(active|excellent|outstanding|authentic|encrypted|H T T P S|I T)\b/gi, 'an $1')
+                    .replace(/\ban\s+(Guardian|family|school|fur seal|blue duck|morepork owl|mountain parrot|Fantail|Tui bird|V P N|P I I|G P S)\b/gi, 'a $1')
+                    .replace(/\ba\s+fur seals\b/gi, 'a fur seal')
+                    .replace(/\s{2,}/g, ' ')
+                    .trim();
+
+                return text;
+            },
+
+            speak(text, targetEl = null) {
+                if (!('speechSynthesis' in window)) return;
+                try {
+                    this.stopSpeech();
+                    const cleanText = this.sanitizeForSpeech(text);
+                    if (!cleanText) return;
+
+                    const utterance = new SpeechSynthesisUtterance(cleanText);
+                    if (this.selectedVoice) utterance.voice = this.selectedVoice;
+                    const activeSpeed = GameState.speechRates[GameState.speechRateIndex];
+                    utterance.rate = activeSpeed.rate;
+                    utterance.pitch = 1.03;
+
+                    if (targetEl) {
+                        utterance.onstart = () => {
+                            this.clearAllTtsHalos();
+                            targetEl.classList.add('tts-active');
+                        };
+                        utterance.onend = () => targetEl.classList.remove('tts-active');
+                        utterance.onerror = () => targetEl.classList.remove('tts-active');
+                    }
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {}
+            }
+        };
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+            SpeechEngine.loadVoices();
+        }
+
+        /* =========================================================================
+           4. CORE 50 CURRICULUM DATA (10 LEVELS × 5 SCENARIOS — AGES 10–12 / CLT)
+           ========================================================================= */
+        const levelsData = [
+            /* -------------------- LEVEL 1: SEED (FLAGSHIP KĀKĀPŌ) -------------------- */
+            {
+                id: 1,
+                title: "1. Seed: Digital Ecosystems",
+                stage: "Seed • Foundations",
+                icon: "🌿",
+                subject: "Systems & Access",
+                characterId: "svg-kakapo",
+                questions: [
+                    {
+                        concept: "Connected Ecosystem",
+                        instruction: "Your kura laptop stores coursework, whānau photos, and logins. Why do experts compare a connected device to a living ecosystem rather than a sealed metal box?",
+                        visualHTML: `<div class="visual-emoji">💻</div><span class="text-xs font-bold text-emerald-700 mt-1">Connected Device</span>`,
+                        options: [
+                            "Because data constantly flows in and out across networks, requiring active protection.",
+                            "Because laptops only keep files safely stored while plugged into wall power.",
+                            "Because once a school buys a laptop, outside networks can never reach it."
+                        ],
+                        correctAnswer: "Because data constantly flows in and out across networks, requiring active protection.",
+                        hint: "Think about how Wi-Fi, cloud drives, and websites connect your laptop to the wider world every second.",
+                        successMsg: "Ka pai! Connected devices constantly exchange data across networks, so active digital guardianship matters every day."
+                    },
+                    {
+                        concept: "Digital Assets",
+                        instruction: "At the start of term, you list the digital taonga on your tablet that would hurt most to lose. Which item is your highest-value personal asset?",
+                        visualHTML: `<div class="visual-emoji">💎</div><span class="text-xs font-bold text-emerald-700 mt-1">Digital Taonga</span>`,
+                        options: [
+                            "Your school account logins, private whānau photos, and original class projects.",
+                            "The free default wallpaper picture that arrived pre-installed on the tablet.",
+                            "The public city bus timetable website you bookmarked last week."
+                        ],
+                        correctAnswer: "Your school account logins, private whānau photos, and original class projects.",
+                        hint: "Ask which items are unique to you and cannot simply be downloaded again from a public website.",
+                        successMsg: "Spot on! Private logins, memories, and original creations are irreplaceable assets worth protecting first."
+                    },
+                    {
+                        concept: "Access Control",
+                        instruction: "You step away from a shared kura library computer for two minutes to collect a book. What is the safest way to control access to your open session?",
+                        visualHTML: `<div class="visual-emoji">🔒</div><span class="text-xs font-bold text-emerald-700 mt-1">Access Control</span>`,
+                        options: [
+                            "Lock the screen or sign out completely before walking away from the desk.",
+                            "Minimise the browser window so the desktop wallpaper covers your open tabs.",
+                            "Lower the screen brightness so passing students cannot read the text easily."
+                        ],
+                        correctAnswer: "Lock the screen or sign out completely before walking away from the desk.",
+                        hint: "Minimising or dimming only hides the screen—anyone could still tap the mouse and use your account.",
+                        successMsg: "Well done! Locking or signing out closes access control immediately so nobody else can act under your name."
+                    },
+                    {
+                        concept: "Authentication",
+                        instruction: "When you sign in to your kura learning portal, the system asks for both a username and a password. What security job is this authentication step performing?",
+                        visualHTML: `<div class="visual-emoji">🪪</div><span class="text-xs font-bold text-emerald-700 mt-1">Authentication</span>`,
+                        options: [
+                            "Verifying that you really are the authorised person allowed into that account.",
+                            "Measuring whether your internet speed is fast enough to stream class videos.",
+                            "Counting how many laptops are currently switched on inside your classroom."
+                        ],
+                        correctAnswer: "Verifying that you really are the authorised person allowed into that account.",
+                        hint: "A username claims who you are, while the password proves that claim to the system.",
+                        successMsg: "Exactly right! Authentication verifies identity before granting access to private school tools and files."
+                    },
+                    {
+                        concept: "Private Credentials",
+                        instruction: "You and your best friend build a coding project together at kura. Your friend asks for your login password so they can polish a level tonight. What should you do?",
+                        visualHTML: `<div class="visual-emoji">🔑</div><span class="text-xs font-bold text-emerald-700 mt-1">Private Keys</span>`,
+                        options: [
+                            "Keep your password private and use the platform's shared collaborator feature instead.",
+                            "Share your password for one evening, because you trust your friend at school.",
+                            "Send the first half by text message and the second half by email."
+                        ],
+                        correctAnswer: "Keep your password private and use the platform's shared collaborator feature instead.",
+                        hint: "Even good friends can accidentally save a password on an unguarded device or have their messages seen.",
+                        successMsg: "Ka pai! Passwords stay strictly personal—collaborator permissions let teams work together without risking accounts."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 2: SEED (PĪWAKAWAKA) -------------------- */
+            {
+                id: 2,
+                title: "2. Seed: Cyber Kaitiaki & Threats",
+                stage: "Seed • Foundations",
+                icon: "🛡️",
+                subject: "Guardianship & Networks",
+                characterId: "svg-piwakawaka",
+                questions: [
+                    {
+                        concept: "Confidentiality",
+                        instruction: "You spot a sticky note with the classroom Wi-Fi admin password taped underneath a desk. As a Junior Digital Kaitiaki, what is the most responsible action?",
+                        visualHTML: `<div class="visual-emoji">📝</div><span class="text-xs font-bold text-emerald-700 mt-1">Confidentiality</span>`,
+                        options: [
+                            "Quietly alert the teacher right away so they can secure and reset that password.",
+                            "Leave the note untouched so nobody thinks you were snooping under desks.",
+                            "Take a quick photo of it just in case the class internet drops out later."
+                        ],
+                        correctAnswer: "Quietly alert the teacher right away so they can secure and reset that password.",
+                        hint: "An exposed admin password puts the entire kura network at risk until a trusted adult rotates it.",
+                        successMsg: "Tino pai! Reporting exposed secrets quietly and promptly is real digital kaitiakitanga in action."
+                    },
+                    {
+                        concept: "Digital Kaitiakitanga",
+                        instruction: "In Aotearoa, kaitiaki care for native ngahere and rivers. How does a Cybersecurity Kaitiaki apply that same guardianship mindset to a school or community network?",
+                        visualHTML: `<div class="visual-emoji">🛡️</div><span class="text-xs font-bold text-emerald-700 mt-1">Kaitiakitanga</span>`,
+                        options: [
+                            "By spotting risks early, protecting people's data, and helping others navigate safely.",
+                            "By switching off every school computer so nobody can connect to the internet.",
+                            "By reading everyone's private messages to check whether they are being polite."
+                        ],
+                        correctAnswer: "By spotting risks early, protecting people's data, and helping others navigate safely.",
+                        hint: "Guardianship enables safe, thriving use of a shared space rather than banning it or spying on people.",
+                        successMsg: "Ka pai! Cyber Kaitiaki protect shared digital spaces so whānau and learners can explore with confidence."
+                    },
+                    {
+                        concept: "Packet Routing",
+                        instruction: "You send a digital poster from Wellington to your cousin in Auckland. How does the Internet actually deliver your file across Aotearoa?",
+                        visualHTML: `<div class="visual-emoji">🌐</div><span class="text-xs font-bold text-emerald-700 mt-1">Data Packets</span>`,
+                        options: [
+                            "It breaks the file into small data packets routed across interconnected networks.",
+                            "It fires the entire poster in one straight laser beam between both screens.",
+                            "It stores the poster inside household electrical sockets until your cousin logs in."
+                        ],
+                        correctAnswer: "It breaks the file into small data packets routed across interconnected networks.",
+                        hint: "The Internet is a vast web of routers passing bite-sized pieces of data along the fastest available paths.",
+                        successMsg: "Awesome! Because packets travel across shared networks, security tools like encryption become essential."
+                    },
+                    {
+                        concept: "Identity Verification",
+                        instruction: "Most learners in your online robotics forum are helpful, yet anyone can sign up with a borrowed photo and a made-up age. What does this teach us about online trust?",
+                        visualHTML: `<div class="visual-emoji">🎭</div><span class="text-xs font-bold text-emerald-700 mt-1">Identity Check</span>`,
+                        options: [
+                            "Treat online profiles cautiously because usernames and photos do not prove real-world identity.",
+                            "Trust any account showing a smiling student photo because platforms verify every picture.",
+                            "Assume anyone who mentions New Zealand sports teams lives in your local town."
+                        ],
+                        correctAnswer: "Treat online profiles cautiously because usernames and photos do not prove real-world identity.",
+                        hint: "Ask yourself how easy it is for a stranger anywhere in the world to copy a kid's avatar or local trivia.",
+                        successMsg: "Great insight! Friendly behaviour online is welcome, but real-world identity always needs independent verification."
+                    },
+                    {
+                        concept: "Automated Threats",
+                        instruction: "Why do online scammers and cyber attackers often target everyday kids and whānau instead of focusing only on giant international banks?",
+                        visualHTML: `<div class="visual-emoji">🎯</div><span class="text-xs font-bold text-emerald-700 mt-1">Threat Reality</span>`,
+                        options: [
+                            "Automated scams cast a wide net at thousands of people, hunting for unguarded accounts.",
+                            "Attackers target students because kids' gaming accounts hold more cash than banks.",
+                            "Cyber criminals can only reach home devices if a family lives inside a major city."
+                        ],
+                        correctAnswer: "Automated scams cast a wide net at thousands of people, hunting for unguarded accounts.",
+                        hint: "Scammers use software to message millions of accounts automatically, hoping a small percentage lack protection.",
+                        successMsg: "Spot on! Automated attacks look for easy openings, which is why simple habits protect everyday whānau so effectively."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 3: SPROUT (KEKENO) -------------------- */
+            {
+                id: 3,
+                title: "3. Sprout: Passphrases & Malware",
+                stage: "Sprout • Cause & Effect",
+                icon: "🗝️",
+                subject: "Credentials & Defense",
+                characterId: "svg-kekeno",
+                questions: [
+                    {
+                        concept: "Brute-Force Attacks",
+                        instruction: "A classmate sets their tablet passcode to '123456' because it is fast to type before class. Why can attackers break short predictable codes in less than a second?",
+                        visualHTML: `<div class="visual-emoji">⚡</div><span class="text-xs font-bold text-emerald-700 mt-1">Brute Force</span>`,
+                        options: [
+                            "Automated cracking software tests millions of common numbers and dictionary words per second.",
+                            "Tablets automatically reveal short six-digit codes on screen after three mistakes.",
+                            "Simple numeric passcodes only stay locked during school hours and weaken at night."
+                        ],
+                        correctAnswer: "Automated cracking software tests millions of common numbers and dictionary words per second.",
+                        hint: "Humans guess slowly one by one, but computer scripts try lists of the most common passwords instantly.",
+                        successMsg: "Ka pai! Length and unpredictability defeat automated brute-force guessing far better than short patterns."
+                    },
+                    {
+                        concept: "Strong Passphrases",
+                        instruction: "You need a brand-new password for your coding club account. Which choice delivers the strongest defense while still being memorable for your brain?",
+                        visualHTML: `<div class="visual-emoji">🗝️</div><span class="text-xs font-bold text-emerald-700 mt-1">Passphrase</span>`,
+                        options: [
+                            "Four unrelated words with numbers and symbols, like 'Fern!Dives84Pebble#'.",
+                            "Your real first name paired with your birth year, like 'Alex2015'.",
+                            "One short everyday word typed twice in a row, like 'soccer-soccer'."
+                        ],
+                        correctAnswer: "Four unrelated words with numbers and symbols, like 'Fern!Dives84Pebble#'.",
+                        hint: "Compare total length and whether personal details or common dictionary words appear in the password.",
+                        successMsg: "Brilliant! Long random passphrases create massive mathematical complexity while staying easy to picture."
+                    },
+                    {
+                        concept: "Credential Reuse",
+                        instruction: "Why do cybersecurity specialists warn against reusing the exact same strong passphrase on both a public game forum and your kura email account?",
+                        visualHTML: `<div class="visual-emoji">🔗</div><span class="text-xs font-bold text-emerald-700 mt-1">Credential Reuse</span>`,
+                        options: [
+                            "If the game forum suffers a data breach, attackers can test that leaked passphrase on your email.",
+                            "Websites automatically close accounts whenever they detect a matching password elsewhere.",
+                            "Using one password on two different websites slows down your home Wi-Fi speed."
+                        ],
+                        correctAnswer: "If the game forum suffers a data breach, attackers can test that leaked passphrase on your email.",
+                        hint: "Think about what happens if one less-secure site loses its password list—what else could that key open?",
+                        successMsg: "Exactly right! Unique passphrases isolate breaches so a leak on one site cannot unlock the rest of your life."
+                    },
+                    {
+                        concept: "Disguised Malware",
+                        instruction: "While hunting for a free texture pack for a game, a flashing pop-up urges you to download and run 'MegaBoost.exe' immediately. Why is running unknown downloads risky?",
+                        visualHTML: `<div class="visual-emoji">🦠</div><span class="text-xs font-bold text-emerald-700 mt-1">Malware Risk</span>`,
+                        options: [
+                            "The file could hide malware designed to steal logins, lock files, or hijack your device.",
+                            "Executable files only affect school servers and cannot harm home tablets or laptops.",
+                            "Malware can only infect a computer if the battery drops below ten percent."
+                        ],
+                        correctAnswer: "The file could hide malware designed to steal logins, lock files, or hijack your device.",
+                        hint: "Free unofficial downloads and urgent pop-ups are classic disguises for malicious programs.",
+                        successMsg: "Ka pai! Sticking to verified app stores and official sources keeps disguised malware off your devices."
+                    },
+                    {
+                        concept: "Antivirus Quarantine",
+                        instruction: "Your whānau laptop suddenly launches strange browser tabs and slows to a crawl. How does reputable antivirus software help restore the computer?",
+                        visualHTML: `<div class="visual-emoji">🩺</div><span class="text-xs font-bold text-emerald-700 mt-1">Antivirus Scan</span>`,
+                        options: [
+                            "It scans files for known malicious signatures or suspicious behaviour and quarantines threats.",
+                            "It permanently disconnects the laptop from the internet so no website can ever load again.",
+                            "It spins the cooling fan faster so unwanted pop-up windows vanish from memory."
+                        ],
+                        correctAnswer: "It scans files for known malicious signatures or suspicious behaviour and quarantines threats.",
+                        hint: "Think of antivirus like an immune system—it spots harmful code and isolates it before it spreads.",
+                        successMsg: "Well done! Keeping antivirus definitions updated lets your device detect and quarantine threats cleanly."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 4: SPROUT (KIWI) -------------------- */
+            {
+                id: 4,
+                title: "4. Sprout: Firewalls, Updates & 2FA",
+                stage: "Sprout • Cause & Effect",
+                icon: "🧱",
+                subject: "Active Defenses",
+                characterId: "svg-kiwi",
+                questions: [
+                    {
+                        concept: "Network Firewalls",
+                        instruction: "Every phone and laptop on your whānau Wi-Fi connects to the internet through a router with a built-in firewall. What is a firewall's core job?",
+                        visualHTML: `<div class="visual-emoji">🧱</div><span class="text-xs font-bold text-emerald-700 mt-1">Firewall Rules</span>`,
+                        options: [
+                            "Inspecting incoming and outgoing network traffic and blocking connections that break security rules.",
+                            "Protecting the router's plastic casing from overheating during hot summer afternoons.",
+                            "Amplifying your Wi-Fi signal so neighbours across the street can borrow your connection."
+                        ],
+                        correctAnswer: "Inspecting incoming and outgoing network traffic and blocking connections that break security rules.",
+                        hint: "Think of a firewall as a vigilant gatekeeper checking every packet entering or leaving your network.",
+                        successMsg: "Ka pai! Firewalls enforce clear traffic rules so unexpected outside connections get turned away at the gate."
+                    },
+                    {
+                        concept: "Default-Deny Filtering",
+                        instruction: "At midnight, an unknown computer overseas probes an unused network port on your home router. How does a properly configured firewall respond?",
+                        visualHTML: `<div class="visual-emoji">🚦</div><span class="text-xs font-bold text-emerald-700 mt-1">Traffic Filter</span>`,
+                        options: [
+                            "It checks its rules, sees nobody inside requested that connection, and silently blocks it.",
+                            "It replies with your street address to ask whether the distant computer is friendly.",
+                            "It lets the unknown connection in for five minutes to watch what files it opens."
+                        ],
+                        correctAnswer: "It checks its rules, sees nobody inside requested that connection, and silently blocks it.",
+                        hint: "Safe firewalls follow a strict default—uninvited inbound traffic is denied unless explicitly allowed.",
+                        successMsg: "Spot on! Blocking unsolicited probes automatically prevents attackers from mapping weaknesses on your network."
+                    },
+                    {
+                        concept: "Security Patching",
+                        instruction: "A browser security update pops up right as you want to start a science quiz. Why is clicking 'Remind me next month' over and over a risky habit?",
+                        visualHTML: `<div class="visual-emoji">🛠️</div><span class="text-xs font-bold text-emerald-700 mt-1">Security Patches</span>`,
+                        options: [
+                            "Updates patch newly discovered security flaws before attackers can exploit those weak spots.",
+                            "Software updates only refresh icon colours and never change how safe an app is.",
+                            "Delaying updates prevents your saved bookmarks from syncing with your account."
+                        ],
+                        correctAnswer: "Updates patch newly discovered security flaws before attackers can exploit those weak spots.",
+                        hint: "Once a software flaw becomes public, attackers race to use it—installing patches closes the hole.",
+                        successMsg: "Well done! Timely updates are one of the highest-impact habits for keeping browsers and devices resilient."
+                    },
+                    {
+                        concept: "Two-Factor Categories",
+                        instruction: "Your whānau switches on Two-Factor Authentication (2FA) for a shared gaming account. Which combination is a genuine example of two different authentication factors?",
+                        visualHTML: `<div class="visual-emoji">📲</div><span class="text-xs font-bold text-emerald-700 mt-1">Two Factors</span>`,
+                        options: [
+                            "A secret passphrase you know plus a one-time code generated on a parent's phone.",
+                            "Typing the exact same password twice in a row on two different login boxes.",
+                            "Entering your username together with your favourite native bird from a list."
+                        ],
+                        correctAnswer: "A secret passphrase you know plus a one-time code generated on a parent's phone.",
+                        hint: "True 2FA combines two separate categories—something you KNOW plus something physical you HAVE or ARE.",
+                        successMsg: "Ka pai! Combining a secret passphrase with a physical authenticator device creates a true second barrier."
+                    },
+                    {
+                        concept: "2FA Breach Resistance",
+                        instruction: "Suppose a scammer tricks someone into revealing their password, yet the account still blocks the scammer from signing in. How did 2FA stop the break-in?",
+                        visualHTML: `<div class="visual-emoji">✌️</div><span class="text-xs font-bold text-emerald-700 mt-1">Breach Blocked</span>`,
+                        options: [
+                            "The scammer did not possess the physical device needed to approve the live second-factor code.",
+                            "The website noticed the scammer was typing slightly slower than the real account owner.",
+                            "Two-Factor Authentication automatically deletes every file whenever someone logs in."
+                        ],
+                        correctAnswer: "The scammer did not possess the physical device needed to approve the live second-factor code.",
+                        hint: "Even with a stolen password, what second proof was still sitting safely in the real owner's hand?",
+                        successMsg: "Exactly right! 2FA turns a stolen password into a dead end because attackers still lack your second factor."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 5: SPROUT (HUNTAWAY) -------------------- */
+            {
+                id: 5,
+                title: "5. Sprout: Privacy, PII & Backups",
+                stage: "Sprout • Cause & Effect",
+                icon: "🪪",
+                subject: "Personal Privacy",
+                characterId: "svg-huntaway",
+                questions: [
+                    {
+                        concept: "Personally Identifiable Info",
+                        instruction: "You are creating a public player profile for an online chess ladder. Which set of details counts as sensitive Personally Identifiable Information (PII) that must stay private?",
+                        visualHTML: `<div class="visual-emoji">🪪</div><span class="text-xs font-bold text-emerald-700 mt-1">Protect PII</span>`,
+                        options: [
+                            "Your full legal name, home street address, kura name, and exact date of birth.",
+                            "Your creative chess nickname, favourite board colour, and preferred opening move.",
+                            "Mentioning that you enjoy strategy games and cheer for New Zealand teams."
+                        ],
+                        correctAnswer: "Your full legal name, home street address, kura name, and exact date of birth.",
+                        hint: "PII is any piece of information—or combination of clues—that can pinpoint who you are in the real world.",
+                        successMsg: "Ka pai! Keeping PII off public profiles protects your safety and stops scammers from impersonating you."
+                    },
+                    {
+                        concept: "Photo & GPS Metadata",
+                        instruction: "Before posting a celebratory photo outside your house wearing your kura uniform, what quick privacy check should a Digital Kaitiaki perform?",
+                        visualHTML: `<div class="visual-emoji">📷</div><span class="text-xs font-bold text-emerald-700 mt-1">Photo Clues</span>`,
+                        options: [
+                            "Scan the background for house numbers, school crests, licence plates, or GPS location tags.",
+                            "Check only whether the photo lighting looks bright enough on small phone screens.",
+                            "Assume the photo is private as long as your full name isn't written in the caption."
+                        ],
+                        correctAnswer: "Scan the background for house numbers, school crests, licence plates, or GPS location tags.",
+                        hint: "Images often leak location clues visually in the background or invisibly inside hidden camera metadata.",
+                        successMsg: "Sharp thinking! Checking backgrounds and turning off location tags stops accidental real-world oversharing."
+                    },
+                    {
+                        concept: "Online Boundaries",
+                        instruction: "Someone you have never met in real life messages you in a game lobby, offering rare gear if you switch to a private messaging app. What is the safest response?",
+                        visualHTML: `<div class="visual-emoji">🚫</div><span class="text-xs font-bold text-emerald-700 mt-1">Safe Boundaries</span>`,
+                        options: [
+                            "Refuse to switch apps, block or report the message, and tell a trusted adult straight away.",
+                            "Join the private chat briefly just long enough to claim the free rare gear.",
+                            "Ask them three quiz questions about video games to check if they are really your age."
+                        ],
+                        correctAnswer: "Refuse to switch apps, block or report the message, and tell a trusted adult straight away.",
+                        hint: "Asking kids to move away from moderated game lobbies to private apps is a major online safety warning sign.",
+                        successMsg: "Ka pai! Keeping conversations inside moderated spaces and looping in trusted adults shuts down grooming and scams."
+                    },
+                    {
+                        concept: "Scareware & Escalation",
+                        instruction: "You tap a link by mistake and a loud flashing page claims your tablet is locked until you pay a fine. Why should you tell a trusted adult immediately?",
+                        visualHTML: `<div class="visual-emoji">🤝</div><span class="text-xs font-bold text-emerald-700 mt-1">Trusted Help</span>`,
+                        options: [
+                            "Trusted adults recognise scareware tricks, close the page safely, and check your device without blame.",
+                            "Adults have a special school passcode that pays off online pop-up fines automatically.",
+                            "Hiding the tablet in a drawer for a week makes scareware pages expire on their own."
+                        ],
+                        correctAnswer: "Trusted adults recognise scareware tricks, close the page safely, and check your device without blame.",
+                        hint: "Scareware tries to make you panic or feel embarrassed—speaking up early is always the bravest, smartest move.",
+                        successMsg: "Well done! Fast, honest kōrero with whānau or teachers turns a scary pop-up into an easy fix."
+                    },
+                    {
+                        concept: "Single Point of Failure",
+                        instruction: "You spend three weeks creating an animated story for your kura exhibition, saved only on one tablet. What happens if that tablet breaks or gets hit by ransomware?",
+                        visualHTML: `<div class="visual-emoji">💾</div><span class="text-xs font-bold text-emerald-700 mt-1">Data Loss Risk</span>`,
+                        options: [
+                            "Without a separate backup copy, those three weeks of original work could be lost permanently.",
+                            "The internet automatically keeps a private mirror copy of every file saved on your tablet.",
+                            "Charging the tablet battery to one hundred percent automatically restores encrypted files."
+                        ],
+                        correctAnswer: "Without a separate backup copy, those three weeks of original work could be lost permanently.",
+                        hint: "A single copy on one device has a single point of failure—damage, theft, or malware can wipe it out.",
+                        successMsg: "Spot on! Recognising single-device risk is the first step toward building reliable backup habits."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 6: SPROUT (KEA) -------------------- */
+            {
+                id: 6,
+                title: "6. Sprout: Backups, Traps & HTTPS",
+                stage: "Sprout • Cause & Effect",
+                icon: "🔐",
+                subject: "Safe Browsing",
+                characterId: "svg-kea",
+                questions: [
+                    {
+                        concept: "Off-Device Backups",
+                        instruction: "Your whānau wants to safeguard precious family photos against accidental deletion, hardware failure, or theft. Which backup strategy provides genuine protection?",
+                        visualHTML: `<div class="visual-emoji">☁️</div><span class="text-xs font-bold text-emerald-700 mt-1">Off-Device Copy</span>`,
+                        options: [
+                            "Keep regular copies on a separate external drive or a trusted, encrypted cloud backup service.",
+                            "Copy the photo folder twice inside the exact same laptop's Documents directory.",
+                            "Rename the folder 'IMPORTANT DO NOT DELETE' so ransomware leaves it untouched."
+                        ],
+                        correctAnswer: "Keep regular copies on a separate external drive or a trusted, encrypted cloud backup service.",
+                        hint: "If a laptop is stolen or fails, any copies stored inside that same laptop disappear along with it.",
+                        successMsg: "Ka pai! Storing backups on a separate device or trusted cloud ensures your taonga survive hardware disasters."
+                    },
+                    {
+                        concept: "Clickbait & Adware",
+                        instruction: "While researching native wildlife, a bright banner flashes: 'CONGRATULATIONS! You are our 1,000th visitor—click here for a FREE phone!' What is actually behind banners like this?",
+                        visualHTML: `<div class="visual-emoji">🪤</div><span class="text-xs font-bold text-emerald-700 mt-1">Clickbait Trap</span>`,
+                        options: [
+                            "Clickbait engineered to lure visitors into adware, data-harvesting forms, or malware downloads.",
+                            "A genuine giveaway sponsored by the school library's research network.",
+                            "A mandatory human-verification test you must tap before reading the article."
+                        ],
+                        correctAnswer: "Clickbait engineered to lure visitors into adware, data-harvesting forms, or malware downloads.",
+                        hint: "Remember the golden rule of online offers—if an unexpected prize sounds too good to be true, it is a trap.",
+                        successMsg: "Great instincts! Ignoring flashy prize banners cuts off one of the easiest ways scammers harvest personal info."
+                    },
+                    {
+                        concept: "Link Verification",
+                        instruction: "A group chat drops a shortened link promising funny bloopers from Saturday's sports match. Before tapping an unfamiliar link, what habit keeps your device safe?",
+                        visualHTML: `<div class="visual-emoji">🛑</div><span class="text-xs font-bold text-emerald-700 mt-1">Pause & Verify</span>`,
+                        options: [
+                            "Pause, check the real destination address or verify with the sender, and ask an adult if unsure.",
+                            "Tap it quickly and press the Back button within two seconds if the page looks odd.",
+                            "Switch your screen to dark mode first because dark mode blocks malicious links."
+                        ],
+                        correctAnswer: "Pause, check the real destination address or verify with the sender, and ask an adult if unsure.",
+                        hint: "Malicious pages can trigger downloads or fake login prompts the moment a link opens—check before you tap.",
+                        successMsg: "Ka pai! Taking five seconds to pause and verify beats rushing to fix a compromised account later."
+                    },
+                    {
+                        concept: "HTTPS Transport Security",
+                        instruction: "When you visit a website beginning with https://, your browser displays a padlock or secure connection indicator. What does HTTPS actually protect?",
+                        visualHTML: `<div class="visual-emoji">🔐</div><span class="text-xs font-bold text-emerald-700 mt-1">HTTPS Tunnel</span>`,
+                        options: [
+                            "It encrypts data travelling between your browser and that site so network snoops cannot read it.",
+                            "It guarantees that every fact and opinion published on that webpage is completely accurate.",
+                            "It stops the website from using your tablet's battery while streaming audio."
+                        ],
+                        correctAnswer: "It encrypts data travelling between your browser and that site so network snoops cannot read it.",
+                        hint: "HTTPS protects the journey of your data across the internet wire—it is about transport security, not fact-checking.",
+                        successMsg: "Spot on! HTTPS protects your login details and form entries while they travel between you and the web server."
+                    },
+                    {
+                        concept: "Domain Spoofing",
+                        instruction: "A scam website uses https://nz-bank-prize-login.biz and even displays a secure padlock icon! Why must you still inspect the real domain name carefully?",
+                        visualHTML: `<div class="visual-emoji">🔎</div><span class="text-xs font-bold text-emerald-700 mt-1">Domain Check</span>`,
+                        options: [
+                            "Scammers can put padlocks on fake domains—HTTPS secures the tunnel, not the website's honesty.",
+                            "Any site displaying a browser padlock has been personally inspected by New Zealand Police.",
+                            "Fake scam sites are technically blocked from ever using https:// in their web address."
+                        ],
+                        correctAnswer: "Scammers can put padlocks on fake domains—HTTPS secures the tunnel, not the website's honesty.",
+                        hint: "An encrypted tunnel leading straight to a scammer's server only hides your data on the way to the wrong person.",
+                        successMsg: "Brilliant! Checking the exact domain spelling alongside HTTPS is a true Level 3–4 cyber detective skill."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 7: STEM (WHIO) -------------------- */
+            {
+                id: 7,
+                title: "7. Stem: Encryption & Phishing",
+                stage: "Stem • Systems & Trade-Offs",
+                icon: "👽",
+                subject: "Cryptography & Scams",
+                characterId: "svg-whio",
+                questions: [
+                    {
+                        concept: "End-to-End Encryption",
+                        instruction: "When your messaging app uses end-to-end encryption, your device scrambles readable plaintext into unreadable ciphertext before it leaves your screen. Why does this matter?",
+                        visualHTML: `<div class="visual-emoji">🧬</div><span class="text-xs font-bold text-emerald-700 mt-1">Encryption</span>`,
+                        options: [
+                            "Even if someone intercepts the data in transit, they only capture meaningless scrambled code.",
+                            "It shrinks the font size so messages use less vertical space on your friend's phone.",
+                            "It automatically deletes the conversation before your friend has a chance to read it."
+                        ],
+                        correctAnswer: "Even if someone intercepts the data in transit, they only capture meaningless scrambled code.",
+                        hint: "Encryption protects confidentiality while data crosses networks that you do not personally control.",
+                        successMsg: "Ka pai! End-to-end encryption ensures only the intended sender and recipient can read the real message."
+                    },
+                    {
+                        concept: "Ciphertext Confidentiality",
+                        instruction: "Imagine a network eavesdropper captures an encrypted science report travelling across a school router, but does not have the decryption key. What can they read?",
+                        visualHTML: `<div class="visual-emoji">🥣</div><span class="text-xs font-bold text-emerald-700 mt-1">Ciphertext</span>`,
+                        options: [
+                            "Nothing meaningful—modern encryption makes ciphertext mathematically infeasible to guess without the key.",
+                            "Roughly half the paragraphs, because encryption only scrambles numbers and punctuation.",
+                            "The entire report cleanly, as long as they paste the file into a standard word processor."
+                        ],
+                        correctAnswer: "Nothing meaningful—modern encryption makes ciphertext mathematically infeasible to guess without the key.",
+                        hint: "Modern cryptographic algorithms scramble every single bit of the message so no readable clues leak out.",
+                        successMsg: "Well done! Strong encryption turns stolen data packets into useless noise for anyone missing the key."
+                    },
+                    {
+                        concept: "Cryptographic Decryption",
+                        instruction: "Once your encrypted message arrives on your cousin's tablet, how does their device turn that scrambled ciphertext back into clear English and Te Reo Māori?",
+                        visualHTML: `<div class="visual-emoji">🗝️</div><span class="text-xs font-bold text-emerald-700 mt-1">Decryption Key</span>`,
+                        options: [
+                            "It applies the matching cryptographic decryption key to mathematically reverse the scrambling.",
+                            "It runs an online dictionary spellchecker to guess which words probably fit best.",
+                            "It asks your local Wi-Fi router to retype the original message from memory."
+                        ],
+                        correctAnswer: "It applies the matching cryptographic decryption key to mathematically reverse the scrambling.",
+                        hint: "Encryption is a two-way mathematical lock—only the paired key reverses the exact transformation.",
+                        successMsg: "Exactly right! Without the matching key, the ciphertext stays locked; with it, the message unlocks instantaneously."
+                    },
+                    {
+                        concept: "Phishing Impersonation",
+                        instruction: "An email from 'support@kura-acc0unt-alert.net' warns that your school login will be erased in 15 minutes unless you click a link and confirm your password. What is this?",
+                        visualHTML: `<div class="visual-emoji">🎣</div><span class="text-xs font-bold text-emerald-700 mt-1">Phishing Attack</span>`,
+                        options: [
+                            "Phishing—impersonating a trusted organisation to trick you into surrendering your credentials.",
+                            "A routine school IT notice, because schools always use fifteen-minute deletion timers.",
+                            "A harmless firewall check designed to measure how quickly students answer emails."
+                        ],
+                        correctAnswer: "Phishing—impersonating a trusted organisation to trick you into surrendering your credentials.",
+                        hint: "Look closely at the zero in 'acc0unt', the odd '.net' domain, and the demand for your password.",
+                        successMsg: "Ka pai! Real IT teams never email you asking for your password under a 15-minute threat."
+                    },
+                    {
+                        concept: "Social Engineering Urgency",
+                        instruction: "Why do phishing emails so frequently pair high-pressure urgency ('ACT NOW!') with a look-alike sender address such as 'g00gle-help.co'?",
+                        visualHTML: `<div class="visual-emoji">⏱️</div><span class="text-xs font-bold text-emerald-700 mt-1">Social Engineering</span>`,
+                        options: [
+                            "Manufactured panic pushes you to click before your brain pauses to spot the fake domain.",
+                            "Because real technology companies are legally required to use numbers inside their names.",
+                            "Because urgent subject lines travel faster through undersea fibre cables than calm emails."
+                        ],
+                        correctAnswer: "Manufactured panic pushes you to click before your brain pauses to spot the fake domain.",
+                        hint: "Social engineers target human emotions—rushing short-circuits critical thinking.",
+                        successMsg: "Spot on! Whenever a message tries to rush or scare you, slowing down immediately breaks the scammer's spell."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 8: STEM (TŪĪ) -------------------- */
+            {
+                id: 8,
+                title: "8. Stem: Biometrics, VPNs & White-Hats",
+                stage: "Stem • Systems & Trade-Offs",
+                icon: "🚇",
+                subject: "Modern Security Tools",
+                characterId: "svg-tui",
+                questions: [
+                    {
+                        concept: "Biometric Authentication",
+                        instruction: "Many modern tablets unlock using your fingerprint instead of typing a PIN every time. Why is a fingerprint such a strong biometric authentication factor?",
+                        visualHTML: `<div class="visual-emoji">👆</div><span class="text-xs font-bold text-emerald-700 mt-1">Biometrics</span>`,
+                        options: [
+                            "Every person's fingerprint ridge pattern is unique, and secure devices store its data locally on-chip.",
+                            "Because everyone in the same whānau shares an identical backup fingerprint pattern.",
+                            "Because fingerprint sensors publish a photo of your hand to a central website to check it."
+                        ],
+                        correctAnswer: "Every person's fingerprint ridge pattern is unique, and secure devices store its data locally on-chip.",
+                        hint: "Biometrics measure 'something you ARE', and modern hardware keeps that template sealed inside the device.",
+                        successMsg: "Ka pai! Unique biological traits stored inside a secure hardware enclave make everyday unlocking fast and strong."
+                    },
+                    {
+                        concept: "Fallback Passcode Security",
+                        instruction: "Facial recognition unlocks a phone by mapping your face's 3D geometry, yet the phone still requires a backup passcode. Why must that backup passcode stay strong?",
+                        visualHTML: `<div class="visual-emoji">😊</div><span class="text-xs font-bold text-emerald-700 mt-1">Backup Factor</span>`,
+                        options: [
+                            "Because after a reboot or failed scan, anyone who guesses the backup passcode unlocks the same data.",
+                            "Because facial recognition permanently stops working whenever you grow taller or smile.",
+                            "Because camera sensors require a simple code like '0000' to calibrate depth lighting."
+                        ],
+                        correctAnswer: "Because after a reboot or failed scan, anyone who guesses the backup passcode unlocks the same data.",
+                        hint: "A chain is only as strong as its weakest link—if a shortcut unlocks the same door, it needs a strong lock too.",
+                        successMsg: "Great systems thinking! Pairing biometrics with a strong backup passcode keeps every entry path secure."
+                    },
+                    {
+                        concept: "Public Wi-Fi Exposure",
+                        instruction: "While waiting at a busy airport café, you join free open Wi-Fi that needs no password. Why should your whānau avoid logging into banking apps on open public Wi-Fi?",
+                        visualHTML: `<div class="visual-emoji">📶</div><span class="text-xs font-bold text-emerald-700 mt-1">Public Wi-Fi</span>`,
+                        options: [
+                            "Attackers sharing an unencrypted public hotspot can sometimes snoop on or spoof network traffic.",
+                            "Airport cafés automatically print a paper log of every website visited by customers.",
+                            "Open public Wi-Fi routers only allow websites ending in .org to open properly."
+                        ],
+                        correctAnswer: "Attackers sharing an unencrypted public hotspot can sometimes snoop on or spoof network traffic.",
+                        hint: "On open public Wi-Fi, you don't know who controls the router or who else is listening on that shared airwave.",
+                        successMsg: "Well done! Saving sensitive logins for mobile data, trusted home Wi-Fi, or a VPN avoids public hotspot traps."
+                    },
+                    {
+                        concept: "VPN Encrypted Tunnels",
+                        instruction: "While travelling for work, your parent switches on a trusted VPN (Virtual Private Network) on hotel Wi-Fi before checking emails. What does the VPN create?",
+                        visualHTML: `<div class="visual-emoji">🚇</div><span class="text-xs font-bold text-emerald-700 mt-1">VPN Tunnel</span>`,
+                        options: [
+                            "An encrypted tunnel that shields their network traffic from eavesdroppers on the local hotel Wi-Fi.",
+                            "A brand-new satellite link that bypasses the hotel's wireless router hardware altogether.",
+                            "A magic shield that makes downloading pirated software completely safe from viruses."
+                        ],
+                        correctAnswer: "An encrypted tunnel that shields their network traffic from eavesdroppers on the local hotel Wi-Fi.",
+                        hint: "A VPN protects data in transit over untrusted local networks—it does not replace safe download habits.",
+                        successMsg: "Ka pai! A trusted VPN wraps your traffic in an encrypted tunnel, keeping local network snoops blind."
+                    },
+                    {
+                        concept: "Ethical White-Hat Testing",
+                        instruction: "A Wellington software company hires certified 'White-Hat' hackers to try breaking into its new learning app before launch. Why would a company pay hackers to test it?",
+                        visualHTML: `<div class="visual-emoji">🤠</div><span class="text-xs font-bold text-emerald-700 mt-1">Ethical Hackers</span>`,
+                        options: [
+                            "Ethical hackers have legal permission to uncover hidden flaws early so engineers can fix them first.",
+                            "Because White-Hat hackers steal rival companies' passwords to help their employer win.",
+                            "Because software never develops security weaknesses unless a hacker deliberately inserts them."
+                        ],
+                        correctAnswer: "Ethical hackers have legal permission to uncover hidden flaws early so engineers can fix them first.",
+                        hint: "Permission and purpose separate ethical security testers from malicious attackers.",
+                        successMsg: "Spot on! White-Hat hackers strengthen digital communities by finding weak spots before bad actors do."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 9: STEM (RURU) -------------------- */
+            {
+                id: 9,
+                title: "9. Stem: Patching, Spam & Footprints",
+                stage: "Stem • Systems & Trade-Offs",
+                icon: "👣",
+                subject: "Digital Citizenship",
+                characterId: "svg-ruru",
+                questions: [
+                    {
+                        concept: "Responsible Disclosure",
+                        instruction: "While testing a school-approved coding site, a student discovers a bug that exposes other players' private emails. What is the responsible disclosure process?",
+                        visualHTML: `<div class="visual-emoji">🩹</div><span class="text-xs font-bold text-emerald-700 mt-1">Responsible Report</span>`,
+                        options: [
+                            "Report the bug privately to a teacher and the site's developers so they can patch it safely.",
+                            "Publish step-by-step instructions online so everyone can test the bug at the same time.",
+                            "Use the bug to rename your classmates' profiles as a harmless practical joke."
+                        ],
+                        correctAnswer: "Report the bug privately to a teacher and the site's developers so they can patch it safely.",
+                        hint: "Sharing an unpatched flaw publicly gives malicious people a blueprint before developers can close the gap.",
+                        successMsg: "Ka pai! Private, responsible disclosure protects everyone while giving engineers time to ship a clean patch."
+                    },
+                    {
+                        concept: "Spam Threat Vectors",
+                        instruction: "An inbox fills up with twenty unsolicited messages pushing fake giveaways and mystery deals nobody signed up for. Beyond annoyance, what is the real risk of spam?",
+                        visualHTML: `<div class="visual-emoji">📨</div><span class="text-xs font-bold text-emerald-700 mt-1">Spam Risks</span>`,
+                        options: [
+                            "Spam frequently acts as a delivery vehicle for phishing links, scams, and malicious attachments.",
+                            "Too many spam emails physically clog a tablet's speakers so sound stops working.",
+                            "Spam is completely harmless as long as you open every link to see what it sells."
+                        ],
+                        correctAnswer: "Spam frequently acts as a delivery vehicle for phishing links, scams, and malicious attachments.",
+                        hint: "Scammers send bulk junk mail cheaply because even a handful of clicks can lead to stolen accounts.",
+                        successMsg: "Well done! Treating spam cautiously keeps hidden phishing traps and malware out of reach."
+                    },
+                    {
+                        concept: "Safe Spam Handling",
+                        instruction: "You notice a sketchy spam email from an unknown sender featuring a bright red 'CLICK HERE TO UNSUBSCRIBE' link at the bottom. What is the safest way to handle it?",
+                        visualHTML: `<div class="visual-emoji">🗑️</div><span class="text-xs font-bold text-emerald-700 mt-1">Spam Hygiene</span>`,
+                        options: [
+                            "Use your email app's built-in 'Report Spam' or delete button instead of clicking links inside it.",
+                            "Reply angrily asking them to stop and include your full name so they find your record.",
+                            "Click the unsubscribe link inside the sketchy email so the sender respects your wishes."
+                        ],
+                        correctAnswer: "Use your email app's built-in 'Report Spam' or delete button instead of clicking links inside it.",
+                        hint: "On shady emails, fake 'unsubscribe' links only prove your address is active—or lead to malicious pages.",
+                        successMsg: "Sharp move! Using your email provider's own Report Spam button trains filters without tipping off scammers."
+                    },
+                    {
+                        concept: "Active vs Passive Footprints",
+                        instruction: "Posting a comment on a public forum leaves an active digital footprint. What is an example of a passive digital footprint collected even when you don't post anything?",
+                        visualHTML: `<div class="visual-emoji">👣</div><span class="text-xs font-bold text-emerald-700 mt-1">Footprints</span>`,
+                        options: [
+                            "Websites logging your search history, device type, approximate location, and time spent on pages.",
+                            "Sketching an idea with a graphite pencil inside your paper workbook beside the laptop.",
+                            "Switching off your monitor power button while leaving your headphones unplugged."
+                        ],
+                        correctAnswer: "Websites logging your search history, device type, approximate location, and time spent on pages.",
+                        hint: "Active footprints are what you deliberately share; passive footprints are the data trails browsers and apps log automatically.",
+                        successMsg: "Exactly right! Knowing about passive tracking helps you review privacy settings and cookie choices wisely."
+                    },
+                    {
+                        concept: "Digital Manaakitanga",
+                        instruction: "Why do Aotearoa educators connect Manaakitanga (respectful care) directly to the digital footprints students leave across chats, games, and class forums?",
+                        visualHTML: `<div class="visual-emoji">🌿</div><span class="text-xs font-bold text-emerald-700 mt-1">Manaakitanga</span>`,
+                        options: [
+                            "Screenshots and archives can last for years, so kindness protects both others' wellbeing and your future mana.",
+                            "Because unkind messages are automatically erased across the entire internet after twenty-four hours.",
+                            "Because words typed on a screen never affect real people's feelings once a game ends."
+                        ],
+                        correctAnswer: "Screenshots and archives can last for years, so kindness protects both others' wellbeing and your future mana.",
+                        hint: "Even 'disappearing' messages can be screenshotted—real people sit behind every screen.",
+                        successMsg: "Ka pai! Leading with Manaakitanga builds digital spaces where everyone feels safe, respected, and welcome."
+                    }
+                ]
+            },
+
+            /* -------------------- LEVEL 10: BLOOM (TAKAHĒ -> FINALE KĀKĀPŌ) -------------------- */
+            {
+                id: 10,
+                title: "10. Bloom: Digital Kaitiaki Leadership",
+                stage: "Bloom • Applied Mastery",
+                icon: "👑",
+                subject: "Cyber Leadership",
+                characterId: "svg-takahe",
+                questions: [
+                    {
+                        concept: "Defense-in-Depth",
+                        instruction: "Why do security architects combine a firewall, timely updates, unique passphrases, and 2FA—a strategy called defense-in-depth—instead of relying on just one tool?",
+                        visualHTML: `<div class="visual-emoji">🛡️</div><span class="text-xs font-bold text-emerald-700 mt-1">Defense-in-Depth</span>`,
+                        options: [
+                            "Layered defenses ensure that if one barrier is bypassed, the remaining layers still stop the attack.",
+                            "Because each security tool only stays active on one specific day of the school week.",
+                            "Because running four security tools doubles your broadband download speed for online games."
+                        ],
+                        correctAnswer: "Layered defenses ensure that if one barrier is bypassed, the remaining layers still stop the attack.",
+                        hint: "No single shield is 100% invincible forever—think about why castles built moats, walls, AND locked gates.",
+                        successMsg: "Ka pai! Defense-in-depth creates resilient systems where a single slip-up never leads to total compromise."
+                    },
+                    {
+                        concept: "Coaching Passphrase Habits",
+                        instruction: "Your younger cousin asks you to coach them as they create their very first school account password. Which piece of advice builds the strongest lifelong habit?",
+                        visualHTML: `<div class="visual-emoji">🌟</div><span class="text-xs font-bold text-emerald-700 mt-1">Mentor Advice</span>`,
+                        options: [
+                            "Combine four random memorable words with numbers and symbols, and never reuse it on other sites.",
+                            "Use your family pet's name plus '123' so everyone at home can guess it if you forget.",
+                            "Choose a short five-letter word because longer passphrases wear out tablet keyboards."
+                        ],
+                        correctAnswer: "Combine four random memorable words with numbers and symbols, and never reuse it on other sites.",
+                        hint: "Think about the two traits that defeat both brute-force cracking and cross-site data breaches.",
+                        successMsg: "Brilliant mentoring! Passing strong passphrase habits to younger whānau multiplies your impact as a Kaitiaki."
+                    },
+                    {
+                        concept: "Cyber Resilience",
+                        instruction: "A friend says learning about phishing, malware, and data leaks makes technology feel too scary to enjoy. How does a confident Digital Kaitiaki view online risk?",
+                        visualHTML: `<div class="visual-emoji">🧭</div><span class="text-xs font-bold text-emerald-700 mt-1">Cyber Resilience</span>`,
+                        options: [
+                            "Like wearing a bike helmet and checking traffic—smart habits empower you to explore boldly and safely.",
+                            "The only reliable way to avoid online risks is to stop learning how digital systems operate.",
+                            "If you ignore every security alert completely, cyber threats cannot detect your device."
+                        ],
+                        correctAnswer: "Like wearing a bike helmet and checking traffic—smart habits empower you to explore boldly and safely.",
+                        hint: "Does learning road rules make cycling scarier, or does it give you the freedom to ride confidently?",
+                        successMsg: "Tino pai! Knowledge replaces fear with practical confidence and digital independence."
+                    },
+                    {
+                        concept: "Digital Safety Charter",
+                        instruction: "Your class is drafting a Digital Safety Charter for Years 6–8 at your kura. Which core statement best unites technical protection with human wellbeing?",
+                        visualHTML: `<div class="visual-emoji">📜</div><span class="text-xs font-bold text-emerald-700 mt-1">Kura Charter</span>`,
+                        options: [
+                            "Protect private data, verify before trusting links, practice Manaakitanga, and loop in trusted adults when unsure.",
+                            "Share logins only within your own classroom and block students from using any online research tools.",
+                            "Click quickly, stay completely anonymous, and hide mistakes from adults so you don't lose screen time."
+                        ],
+                        correctAnswer: "Protect private data, verify before trusting links, practice Manaakitanga, and loop in trusted adults when unsure.",
+                        hint: "Strong digital citizenship balances smart technical habits, kindness to others, and open support from adults.",
+                        successMsg: "Awesome leadership! Great charters protect both devices and the people who rely on them."
+                    },
+                    {
+                        concept: "Whānau Scam Defense",
+                        instruction: "Your grandparent receives a panicky text claiming a parcel is stuck and demanding bank details via a strange link. How do you step up as a Digital Kaitiaki?",
+                        visualHTML: `<div class="visual-emoji">👑</div><span class="text-xs font-bold text-emerald-700 mt-1">Whānau Guardian</span>`,
+                        options: [
+                            "Calmly point out the phishing red flags, delete the text, and check the official courier site together.",
+                            "Type their bank card details quickly so the delivery driver doesn't send the parcel back.",
+                            "Forward the suspicious link to your group chat to see whether your friends think it looks real."
+                        ],
+                        correctAnswer: "Calmly point out the phishing red flags, delete the text, and check the official courier site together.",
+                        hint: "Never click a suspicious text link—help verify independently through the real official website or phone number.",
+                        successMsg: "Tino pai rawa atu! Helping whānau spot and stop real-world scams is the highest honour of a Digital Kaitiaki."
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           5. UTILITY HELPERS (FISHER-YATES SHUFFLE, CONFETTI, SPEED & PROGRESS)
+           ========================================================================= */
+        function shuffleArray(items) {
+            const arr = [...items];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function burstEcoCyberConfetti(x, y) {
+            const symbols = ['🛡️', '🌿', '🔒', '✨', '⭐', '🗝️'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-2xl sm:text-3xl drop-shadow-sm';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 75 + Math.random() * 145;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 340}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 860);
+            }
+        }
+
+        function syncSpeedUI() {
+            const active = GameState.speechRates[GameState.speechRateIndex];
+            const topBtn = document.getElementById('btn-speed');
+            const speedSelect = document.getElementById('speed-select');
+            if (topBtn) topBtn.textContent = `${active.rate.toFixed(2)}×`;
+            if (speedSelect) speedSelect.value = String(active.rate);
+        }
+
+        function cycleSpeechSpeed() {
+            GameState.speechRateIndex = (GameState.speechRateIndex + 1) % GameState.speechRates.length;
+            syncSpeedUI();
+            const active = GameState.speechRates[GameState.speechRateIndex];
+            SpeechEngine.speak(`Reading pace set to ${active.label}.`);
+        }
+
+        function getLevelCompletedCount(level) {
+            let count = 0;
+            for (let i = 0; i < level.questions.length; i++) {
+                if (GameState.completedQuestions.has(`${level.id}-${i}`)) count++;
+            }
+            return count;
+        }
+
+        function updateQaUnlockButtonUI() {
+            const btn = document.getElementById('btn-qa-unlock');
+            if (!btn) return;
+            if (GameState.qaUnlockedAll) {
+                btn.textContent = '🔒 Lock Standard Order';
+                btn.className = 'game-btn bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full';
+            } else {
+                btn.textContent = '🔓 QA Unlock All';
+                btn.className = 'game-btn bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full';
+            }
+        }
+
+        /* =========================================================================
+           6. RENDERING: HUB & LEVEL GAMEPLAY (EXPLICIT CONTINUE + HALO SYNC)
+           ========================================================================= */
+        function renderHub() {
+            const totalInquiries = levelsData.reduce((sum, lvl) => sum + lvl.questions.length, 0);
+            const progressBadge = document.getElementById('hub-progress-badge');
+            if (progressBadge) {
+                progressBadge.textContent = `${GameState.completedQuestions.size} / ${totalInquiries} Inquiries`;
+            }
+
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = '';
+
+            levelsData.forEach((level) => {
+                const isUnlocked = GameState.qaUnlockedAll || level.id <= GameState.unlockedLevel;
+                const doneCount = getLevelCompletedCount(level);
+                const isCompleted = GameState.completedLevels.has(level.id) || doneCount === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-5 rounded-3xl border-4 text-left flex items-center gap-3.5 sm:gap-4 w-full ${
+                    !isUnlocked
+                        ? 'bg-slate-200/90 border-white level-locked text-slate-400'
+                        : isCompleted
+                            ? 'bg-emerald-50 hover:bg-emerald-100/90 border-emerald-400 ring-2 ring-emerald-300/60 shadow-md'
+                            : 'bg-white hover:bg-emerald-50/80 border-white shadow-md'
+                }`;
+
+                const countPill = !isUnlocked
+                    ? `<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Locked</span>`
+                    : isCompleted
+                        ? `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-800 bg-emerald-200/80 px-2.5 py-0.5 rounded-full">${doneCount}/${level.questions.length} ✓</span>`
+                        : `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">${doneCount}/${level.questions.length}</span>`;
+
+                btn.innerHTML = `
+                    <div class="text-3xl sm:text-4xl shrink-0 drop-shadow-sm">${!isUnlocked ? '🔒' : level.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-serif-heading text-base sm:text-xl text-slate-800 truncate">${level.title}</div>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            ${countPill}
+                            ${isUnlocked ? `<span class="text-xs font-semibold text-slate-500">${level.stage} • ${level.subject}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+
+                if (isUnlocked) {
+                    btn.addEventListener('click', () => loadLevel(level));
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function renderProgressStars(total, currentIndex, solvedCurrent = false) {
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const star = document.createElement('span');
+                if (i < currentIndex || (i === currentIndex && solvedCurrent)) {
+                    star.innerText = '⭐';
+                    star.className = 'text-xs sm:text-base star-filled';
+                } else if (i === currentIndex) {
+                    star.innerText = '🌟';
+                    star.className = 'text-xs sm:text-base star-current';
+                } else {
+                    star.innerText = '⭐';
+                    star.className = 'text-xs sm:text-base star-empty';
+                }
+                progressContainer.appendChild(star);
+            }
+        }
+
+        function showFeedbackBanner(type, title, bodyText, showContinueBtn = false, isLastQuestion = false) {
+            const banner = document.getElementById('feedback-banner');
+            if (!banner) return;
+            banner.classList.remove(
+                'hidden',
+                'bg-amber-50', 'border-amber-300', 'text-amber-950',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950',
+                'tts-active'
+            );
+
+            if (type === 'hint') {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+                banner.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-xl shrink-0">🧭</span>
+                        <div class="flex-1">
+                            <div class="font-extrabold text-amber-900 text-xs sm:text-sm uppercase tracking-wide mb-0.5">${title}</div>
+                            <div>${bodyText}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                const btnLabel = isLastQuestion ? 'Complete Mission 🏆' : 'Next Challenge ➡️';
+                banner.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-xl shrink-0">✨</span>
+                        <div class="flex-1">
+                            <div class="font-extrabold text-emerald-800 text-xs sm:text-sm uppercase tracking-wide mb-0.5">${title}</div>
+                            <div>${bodyText}</div>
+                        </div>
+                    </div>
+                    ${showContinueBtn ? `
+                        <div class="mt-3 pt-3 border-t border-emerald-200/80 flex justify-end">
+                            <button id="btn-continue-q" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base py-2.5 px-5 rounded-full border-2 border-white shadow-md">
+                                ${btnLabel}
+                            </button>
+                        </div>
+                    ` : ''}
+                `;
+                if (showContinueBtn) {
+                    const continueBtn = document.getElementById('btn-continue-q');
+                    if (continueBtn) {
+                        continueBtn.addEventListener('click', () => advanceQuestionOrComplete());
+                    }
+                }
+            }
+            return banner;
+        }
+
+        function hideFeedbackBanner() {
+            const banner = document.getElementById('feedback-banner');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.classList.remove('tts-active');
+                banner.innerHTML = '';
+            }
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.questionSolved = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            SpeechEngine.stopSpeech();
+            hideFeedbackBanner();
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            renderProgressStars(level.questions.length, GameState.currentQuestionIndex, false);
+
+            document.getElementById('level-tier-badge').textContent = `${level.icon} ${level.title} • Q${GameState.currentQuestionIndex + 1}/${level.questions.length}`;
+            document.getElementById('level-concept-badge').textContent = `Concept: ${currentQ.concept}`;
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual').innerHTML = currentQ.visualHTML;
+
+            const charHost = document.getElementById('level-character');
+            const template = document.getElementById(level.characterId) || document.getElementById('svg-kakapo');
+            charHost.innerHTML = template.innerHTML;
+            charHost.className = 'animate-float transform origin-bottom filter drop-shadow-lg';
+
+            // Fisher-Yates shuffle on every render (prevents fixed position A bug)
+            const shuffledOptions = shuffleArray(currentQ.options);
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+
+            const pastelStyles = [
+                'bg-emerald-50 hover:bg-emerald-100/90 border-emerald-300 text-emerald-950',
+                'bg-teal-50 hover:bg-teal-100/90 border-teal-300 text-slate-900',
+                'bg-amber-50 hover:bg-amber-100/90 border-amber-300 text-amber-950'
+            ];
+            const labels = ['A', 'B', 'C'];
+
+            shuffledOptions.forEach((optText, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-2.5 w-full rounded-2xl transition-all duration-200';
+
+                const answerBtn = document.createElement('button');
+                answerBtn.type = 'button';
+                answerBtn.dataset.answerBtn = 'true';
+                answerBtn.className = `game-btn flex-1 ${pastelStyles[idx % pastelStyles.length]} font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-[3px] text-left min-h-[68px] whitespace-normal break-words leading-snug flex items-center gap-3 shadow-sm`;
+                answerBtn.innerHTML = `
+                    <span class="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 border-2 border-slate-300/70 flex items-center justify-center text-xs sm:text-sm font-extrabold text-slate-700">${labels[idx]}</span>
+                    <span class="flex-1">${optText}</span>
+                `;
+                answerBtn.addEventListener('click', () => checkAnswer(optText, level, answerBtn));
+
+                const listenBtn = document.createElement('button');
+                listenBtn.type = 'button';
+                listenBtn.className = 'game-btn shrink-0 w-12 sm:w-14 rounded-2xl bg-white hover:bg-amber-50 border-[3px] border-amber-300 text-amber-600 flex items-center justify-center text-lg sm:text-xl shadow-sm';
+                listenBtn.title = `Listen to Option ${labels[idx]}`;
+                listenBtn.setAttribute('aria-label', `Listen to Option ${labels[idx]}`);
+                listenBtn.innerText = '🔊';
+                listenBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    SoundManager.playClick();
+                    SpeechEngine.speak(`Option ${labels[idx]}. ${optText}`, row);
+                });
+
+                row.appendChild(answerBtn);
+                row.appendChild(listenBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.questionSolved) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allAnswerBtns = document.getElementById('level-options').querySelectorAll('button[data-answer-btn="true"]');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.questionSolved = true;
+                GameState.completedQuestions.add(`${level.id}-${GameState.currentQuestionIndex}`);
+                SoundManager.playSuccess();
+
+                allAnswerBtns.forEach(b => {
+                    b.disabled = true;
+                    if (b !== btnElement) {
+                        b.classList.add('opacity-50');
+                    }
+                });
+
+                btnElement.className = 'game-btn flex-1 bg-emerald-400 border-emerald-600 text-slate-950 font-extrabold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-[3px] text-left min-h-[68px] whitespace-normal break-words leading-snug flex items-center gap-3 scale-[1.01] shadow-lg transition-transform duration-200';
+
+                const rect = btnElement.getBoundingClientRect();
+                burstEcoCyberConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                renderProgressStars(level.questions.length, GameState.currentQuestionIndex, true);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.replace('animate-float', 'animate-celebrate');
+
+                const isLast = GameState.currentQuestionIndex === level.questions.length - 1;
+                const bannerEl = showFeedbackBanner('success', 'Schema Takeaway', currentQ.successMsg, true, isLast);
+                SpeechEngine.speak(currentQ.successMsg, bannerEl);
+            } else {
+                SoundManager.playError();
+
+                const originalClass = btnElement.className;
+                btnElement.className = 'game-btn flex-1 bg-rose-500 border-rose-700 text-white font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-[3px] text-left min-h-[68px] whitespace-normal break-words leading-snug flex items-center gap-3 shadow-md error-shake';
+                setTimeout(() => {
+                    if (!GameState.questionSolved) btnElement.className = originalClass;
+                }, 550);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                setTimeout(() => {
+                    charEl.classList.remove('error-shake');
+                    if (!GameState.questionSolved) charEl.classList.add('animate-float');
+                }, 440);
+
+                const bannerEl = showFeedbackBanner('hint', 'Field Clue — Try Again', currentQ.hint, false, false);
+                SpeechEngine.speak(`Field clue. ${currentQ.hint}`, bannerEl);
+            }
+        }
+
+        function advanceQuestionOrComplete() {
+            const level = GameState.currentLevelObj;
+            if (!level) return;
+            SpeechEngine.stopSpeech();
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                GameState.currentQuestionIndex++;
+                loadLevel(level, true);
+                return;
+            }
+
+            // Level completed
+            GameState.completedLevels.add(level.id);
+            if (GameState.unlockedLevel === level.id && level.id < levelsData.length) {
+                GameState.unlockedLevel = level.id + 1;
+            }
+
+            if (level.id === levelsData.length) {
+                const modal = document.getElementById('modal-finale');
+                modal.classList.remove('hidden');
+                setTimeout(() => document.getElementById('finale-box').classList.remove('scale-90'), 15);
+                SpeechEngine.speak("Tino pai rawa atu! You completed all 50 concepts in Kākāpō's Advanced Cybersecurity Journey and earned your Digital Kaitiaki badge!");
+            } else {
+                document.getElementById('success-title').textContent = `Ka pai! ${level.title} Complete`;
+                document.getElementById('success-msg').textContent = `You mastered all ${level.questions.length} cybersecurity concepts in ${level.subject} and unlocked the next stage!`;
+                const modal = document.getElementById('modal-success');
+                modal.classList.remove('hidden');
+                setTimeout(() => document.getElementById('success-box').classList.remove('scale-90'), 15);
+                SpeechEngine.speak(`Ka pai! You mastered all 5 concepts in ${level.subject} and unlocked the next mission.`);
+            }
+        }
+
+        function returnToHub() {
+            GameState.currentScreen = 'hub';
+            GameState.questionSolved = false;
+            SpeechEngine.stopSpeech();
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        function resetProgressForNewLearner() {
+            GameState.unlockedLevel = 1;
+            GameState.qaUnlockedAll = false;
+            GameState.completedLevels.clear();
+            GameState.completedQuestions.clear();
+            updateQaUnlockButtonUI();
+            document.getElementById('finale-box').classList.add('scale-90');
+            setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 180);
+            returnToHub();
+        }
+
+        /* =========================================================================
+           7. SINGLE-BIND INITIALIZATION ON WINDOW LOAD
+           ========================================================================= */
+        window.addEventListener('load', () => {
+            const kakapoMarkup = document.getElementById('svg-kakapo').innerHTML;
+            document.getElementById('hub-mascot').innerHTML = kakapoMarkup;
+            document.getElementById('finale-mascot').innerHTML = kakapoMarkup;
+
+            // Back to Hub
+            document.getElementById('btn-back').addEventListener('click', returnToHub);
+
+            // Level Success Modal Actions
+            document.getElementById('btn-next-level').addEventListener('click', () => {
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-success').classList.add('hidden'), 180);
+                const nextId = GameState.currentLevelObj ? GameState.currentLevelObj.id + 1 : 1;
+                const nextLevel = levelsData.find(l => l.id === nextId);
+                if (nextLevel) loadLevel(nextLevel, false);
+                else returnToHub();
+            });
+
+            document.getElementById('btn-back-hub').addEventListener('click', () => {
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-success').classList.add('hidden'), 180);
+                returnToHub();
+            });
+
+            // Finale Modal Actions (Preserve Progress vs Full Classroom Reset)
+            document.getElementById('btn-restart').addEventListener('click', () => {
+                document.getElementById('finale-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 180);
+                returnToHub();
+            });
+            document.getElementById('btn-reset-progress').addEventListener('click', resetProgressForNewLearner);
+
+            // Global Read-Aloud Button
+            document.getElementById('btn-speech').addEventListener('click', () => {
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.speak(`Kākāpō's Advanced Cybersecurity Journey. ${document.getElementById('hub-instruction').textContent}`);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const box = document.getElementById('instruction-box');
+                    SpeechEngine.speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction, box);
+                }
+            });
+
+            // Speech Bubble Click & Keyboard Access (Enter / Space)
+            const instructionBox = document.getElementById('instruction-box');
+            const triggerPromptRead = () => {
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    SoundManager.playClick();
+                    SpeechEngine.speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction, instructionBox);
+                }
+            };
+            instructionBox.addEventListener('click', triggerPromptRead);
+            instructionBox.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerPromptRead();
+                }
+            });
+
+            // Global Speed Toggle + Educator Dropdown Sync
+            document.getElementById('btn-speed').addEventListener('click', cycleSpeechSpeed);
+            document.getElementById('speed-select').addEventListener('change', (e) => {
+                const chosenRate = parseFloat(e.target.value);
+                const foundIdx = GameState.speechRates.findIndex(r => r.rate === chosenRate);
+                if (foundIdx >= 0) {
+                    GameState.speechRateIndex = foundIdx;
+                    syncSpeedUI();
+                }
+            });
+
+            // QA Unlock All Toggle
+            document.getElementById('btn-qa-unlock').addEventListener('click', () => {
+                GameState.qaUnlockedAll = !GameState.qaUnlockedAll;
+                updateQaUnlockButtonUI();
+                renderHub();
+            });
+
+            // Educator Modal Open / Close
+            const openEducator = () => {
+                SpeechEngine.loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                setTimeout(() => document.getElementById('educator-box').classList.remove('scale-90'), 15);
+            };
+            const closeEducator = () => {
+                document.getElementById('educator-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-educator').classList.add('hidden'), 180);
+            };
+            document.getElementById('btn-educator').addEventListener('click', openEducator);
+            document.getElementById('btn-close-educator').addEventListener('click', closeEducator);
+            document.getElementById('btn-close-educator-x').addEventListener('click', closeEducator);
+
+            // Educator Voice Selector + Test Read-Aloud Sample
+            document.getElementById('voice-select').addEventListener('change', (e) => {
+                const idx = parseInt(e.target.value, 10);
+                if (!Number.isNaN(idx) && SpeechEngine.availableVoices[idx]) {
+                    SpeechEngine.selectedVoice = SpeechEngine.availableVoices[idx];
+                }
+            });
+            document.getElementById('btn-test-voice').addEventListener('click', () => {
+                SpeechEngine.speak(
+                    "Kia ora, Junior Kaitiaki! Welcome to Kākāpō's Advanced Cybersecurity Journey across Aotearoa. Protect your whānau, kura, and digital taonga using 2FA, HTTPS, and Manaakitanga!"
+                );
+            });
+
+            // Ambient Music Toggle
+            document.getElementById('btn-music').addEventListener('click', () => SoundManager.toggleMusic());
+
+            // Subtle Tactile Click Chime (Single Binding, Skipping Music & Answer Evaluations)
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.id !== 'btn-music' && !btn.hasAttribute('data-answer-btn')) {
+                    SoundManager.playClick();
+                }
+            });
+
+            syncSpeedUI();
+            updateQaUnlockButtonUI();
+            SpeechEngine.loadVoices();
+            renderHub();
+        });
+    </script>
+</body>
+</html>
